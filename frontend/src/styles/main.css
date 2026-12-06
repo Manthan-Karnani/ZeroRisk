@@ -85,3 +85,74 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up { animation: none; }
 }
+
+/* ---------- Ticker banner ---------- */
+
+.ticker {
+  overflow: hidden;
+  /* Soft fade at both ends, like an exchange display board. */
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: ticker-scroll 95s linear infinite;
+  /* Keep the movement on the GPU so it glides instead of stepping pixel by pixel. */
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hovering pauses the tape so a name can be read. */
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-copy {
+  display: flex;
+  align-items: center;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: default;
+  transition: color 0.15s;
+}
+
+.ticker-item:hover {
+  color: var(--text-primary);
+}
+
+/* Small dot between names */
+.ticker-item::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-left: 2.5rem;
+  border-radius: 9999px;
+  background: var(--market-bull);
+}
+
+/* Alternate green / red dots, using the theme's market colors. */
+.ticker-item:nth-child(even)::after {
+  background: var(--market-bear);
+}
+
+@keyframes ticker-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}

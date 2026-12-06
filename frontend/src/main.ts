@@ -2,6 +2,7 @@ import { ApiError, login, register, type AuthUser } from "./lib/api";
 import { mountHeroChart } from "./lib/hero-chart";
 import { mountStatusBar } from "./lib/status-bar";
 import { getTheme, toggleTheme } from "./lib/theme";
+import { mountTicker } from "./lib/ticker";
 
 type Mode = "login" | "register";
 
@@ -157,11 +158,6 @@ function onSignedIn(user: AuthUser, created: boolean): void {
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
   form.reset();
   if (created) setMode("login");
-
-/* ---------- Hero chart and status bar ---------- */
-
-mountHeroChart(el<HTMLDivElement>("hero-chart"));
-mountStatusBar(el<HTMLSpanElement>("ist-clock"), el<HTMLSpanElement>("market-status"), el<HTMLSpanElement>("market-dot"));
   showMessage(
     "success",
     created
@@ -197,7 +193,8 @@ form.addEventListener("submit", async (event) => {
 
 setMode("login");
 
-/* ---------- Hero chart and status bar ---------- */
+/* ---------- Ticker, hero chart and status bar ---------- */
 
+mountTicker(el<HTMLDivElement>("ticker-track"));
 mountHeroChart(el<HTMLDivElement>("hero-chart"));
 mountStatusBar(el<HTMLSpanElement>("ist-clock"), el<HTMLSpanElement>("market-status"), el<HTMLSpanElement>("market-dot"));
