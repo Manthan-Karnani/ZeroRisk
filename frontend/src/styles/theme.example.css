@@ -1,0 +1,85 @@
+/*
+ * Placeholder color palette (public).
+ *
+ * The real ZeroRisk palette lives in theme.css, which is git-ignored and kept private.
+ * If theme.css is missing (for example on a fresh clone), the app falls back to this
+ * file automatically, so the project still builds and runs with neutral colors.
+ *
+ * Every variable below must also exist in theme.css.
+ */
+:root {
+  --bg-canvas: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F4F4F5;
+  --bg-surface-active: #E4E4E7;
+
+  --border-subtle: #E4E4E7;
+  --border-strong: #D4D4D8;
+
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #A1A1AA;
+  --text-inverse: #FFFFFF;
+
+  --brand-primary: #3F3F46;
+  --brand-primary-hover: #27272A;
+  --brand-primary-tint: rgba(63, 63, 70, 0.08);
+
+  --paper-accent: #71717A;
+  --paper-tint: rgba(113, 113, 122, 0.10);
+  --paper-border: rgba(113, 113, 122, 0.25);
+
+  --market-bull: #16A34A;
+  --market-bull-hover: #15803D;
+  --market-bull-tint: rgba(22, 163, 74, 0.10);
+
+  --market-bear: #E11D48;
+  --market-bear-hover: #BE123C;
+  --market-bear-tint: rgba(225, 29, 72, 0.10);
+
+  --chart-grid: #F4F4F5;
+  --chart-crosshair: #A1A1AA;
+  --chart-volume-bull: rgba(22, 163, 74, 0.25);
+  --chart-volume-bear: rgba(225, 29, 72, 0.25);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"],
+.dark {
+  --bg-canvas: #09090B;
+  --bg-surface: #18181B;
+  --bg-surface-subtle: #27272A;
+  --bg-surface-active: #3F3F46;
+
+  --border-subtle: #27272A;
+  --border-strong: #3F3F46;
+
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #52525B;
+  --text-inverse: #FFFFFF;
+
+  --brand-primary: #71717A;
+  --brand-primary-hover: #52525B;
+  --brand-primary-tint: rgba(113, 113, 122, 0.15);
+
+  --paper-accent: #A1A1AA;
+  --paper-tint: rgba(161, 161, 170, 0.14);
+  --paper-border: rgba(161, 161, 170, 0.30);
+
+  --market-bull: #22C55E;
+  --market-bull-hover: #16A34A;
+  --market-bull-tint: rgba(34, 197, 94, 0.12);
+
+  --market-bear: #F43F5E;
+  --market-bear-hover: #E11D48;
+  --market-bear-tint: rgba(244, 63, 94, 0.12);
+
+  --chart-grid: #27272A;
+  --chart-crosshair: #52525B;
+  --chart-volume-bull: rgba(34, 197, 94, 0.22);
+  --chart-volume-bear: rgba(244, 63, 94, 0.22);
+
+  color-scheme: dark;
+}

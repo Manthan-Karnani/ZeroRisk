@@ -17,3 +17,4 @@ backend/target/
 
 # Private design notes
 colour_readme.md
+frontend/src/styles/theme.css

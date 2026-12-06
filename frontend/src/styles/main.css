@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
-@import "./theme.css";
+@import "@theme"; /* theme.css if present, else theme.example.css (see vite.config.ts) */
 
 /* "dark:" utilities follow our data-theme attribute instead of the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

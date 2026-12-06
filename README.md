@@ -25,8 +25,8 @@ ZeroRisk/
 │       ├── lib/hero-chart.ts Animated (simulated) chart on the login page
 │       ├── lib/status-bar.ts IST clock + NSE open/closed status
 │       └── styles/
-│           ├── theme.css     Color palette (CSS variables)
-│           └── main.css      Tailwind setup + palette-to-Tailwind mapping
+│           ├── theme.example.css  Placeholder color palette (used if theme.css is missing)
+│           └── main.css      Tailwind setup + color-variable-to-Tailwind mapping
 ├── backend/                  Spring Boot (Maven)
 │   └── src/main/java/com/zerorisk/
 │       ├── auth/             Register + login endpoints
