@@ -14,3 +14,6 @@ backend/target/
 .vscode/
 *.iml
 .DS_Store
+
+# Private design notes
+colour_readme.md
