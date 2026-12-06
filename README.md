@@ -25,12 +25,13 @@ ZeroRisk/
 │       └── styles/
 │           ├── theme.css     Color palette (CSS variables)
 │           └── main.css      Tailwind setup + palette-to-Tailwind mapping
-└── backend/                  Spring Boot (Maven)
-    └── src/main/java/com/zerorisk/
-        ├── auth/             Register + login endpoints
-        ├── user/             User table + repository
-        ├── config/           BCrypt password hashing
-        └── common/           Error responses
+├── backend/                  Spring Boot (Maven)
+│   └── src/main/java/com/zerorisk/
+│       ├── auth/             Register + login endpoints
+│       ├── user/             User table + repository
+│       ├── config/           BCrypt password hashing
+│       └── common/           Error responses
+└── resources/                Project resources (images, reference material)
 ```
 
 ## Running locally
