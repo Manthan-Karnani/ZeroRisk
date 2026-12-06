@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZeroRisk | Sign in</title>
+    <!-- Apply the saved theme before the page paints, so there is no light/dark flash. -->
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("zr-theme") === "dark" ? "dark" : "light";
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="min-h-screen">
+    <div class="flex min-h-screen flex-col">
+      <!-- Top bar -->
+      <header class="flex justify-end px-6 py-4">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          aria-label="Switch to dark mode"
+        >
+          <!-- Moon: shown in light mode -->
+          <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Sun: shown in dark mode -->
+          <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="flex flex-1 items-start justify-center px-4 pt-8 pb-16 sm:items-center sm:pt-0">
+        <div class="w-full max-w-sm">
+          <!-- Brand -->
+          <div class="mb-8 text-center">
+            <h1 class="text-3xl font-semibold tracking-tight text-ink">ZeroRisk</h1>
+            <p class="mt-2 text-sm text-ink-secondary">Practice trading Indian equities with virtual money.</p>
+            <span class="mt-4 inline-flex items-center gap-1.5 rounded border border-paper-line bg-paper-tint px-2 py-0.5 text-[11px] font-semibold tracking-wider text-paper uppercase">
+              <span class="h-1.5 w-1.5 rounded-full bg-paper" aria-hidden="true"></span>
+              Paper Trading
+            </span>
+          </div>
+
+          <!-- Card -->
+          <section class="rounded-lg border border-line bg-surface p-6">
+            <!-- Mode switch -->
+            <div class="mb-6 grid grid-cols-2 rounded-md border border-line bg-surface-subtle p-1" role="tablist" aria-label="Account">
+              <button
+                id="tab-login"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="tab rounded px-3 py-1.5 text-sm font-medium transition-colors"
+              >
+                Sign in
+              </button>
+              <button
+                id="tab-register"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="tab rounded px-3 py-1.5 text-sm font-medium transition-colors"
+              >
+                Create account
+              </button>
+            </div>
+
+            <form id="auth-form" class="space-y-4" novalidate>
+              <div>
+                <label for="username" class="mb-1.5 block text-xs font-medium text-ink-secondary">Username</label>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  required
+                  maxlength="50"
+                  class="block w-full rounded-md border border-line-strong bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
+                  placeholder="Your name"
+                />
+              </div>
+
+              <div>
+                <label for="password" class="mb-1.5 block text-xs font-medium text-ink-secondary">Password</label>
+                <div class="relative">
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    maxlength="72"
+                    class="block w-full rounded-md border border-line-strong bg-surface-subtle py-2 pr-16 pl-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
+                    placeholder="Password"
+                  />
+                  <button
+                    type="button"
+                    data-toggle-password="password"
+                    class="absolute inset-y-0 right-0 px-3 text-xs font-medium text-ink-secondary hover:text-ink"
+                  >
+                    Show
+                  </button>
+                </div>
+                <p id="password-hint" class="mt-1.5 hidden text-xs text-ink-muted">At least 8 characters.</p>
+              </div>
+
+              <div id="confirm-group" class="hidden">
+                <label for="confirm-password" class="mb-1.5 block text-xs font-medium text-ink-secondary">Confirm password</label>
+                <div class="relative">
+                  <input
+                    id="confirm-password"
+                    name="confirm-password"
+                    type="password"
+                    autocomplete="new-password"
+                    maxlength="72"
+                    class="block w-full rounded-md border border-line-strong bg-surface-subtle py-2 pr-16 pl-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
+                    placeholder="Repeat password"
+                  />
+                  <button
+                    type="button"
+                    data-toggle-password="confirm-password"
+                    class="absolute inset-y-0 right-0 px-3 text-xs font-medium text-ink-secondary hover:text-ink"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div id="form-message" class="hidden rounded-md border px-3 py-2 text-sm" role="alert"></div>
+
+              <button
+                id="submit-btn"
+                type="submit"
+                class="w-full rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-ink-inverse transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Sign in
+              </button>
+            </form>
+
+            <p id="switch-hint" class="mt-5 text-center text-xs text-ink-secondary">
+              New to ZeroRisk?
+              <button type="button" id="switch-link" class="font-medium text-brand hover:underline">Create an account</button>
+            </p>
+          </section>
+
+          <p class="mt-6 text-center text-xs text-ink-muted">
+            Virtual funds only. No real money is involved.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

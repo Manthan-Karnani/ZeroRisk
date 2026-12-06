@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* "dark:" utilities follow our data-theme attribute instead of the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Map the palette variables to Tailwind color names, so we can write
+ * bg-surface, text-ink, border-line, bg-brand, text-bull, ...
+ * The values switch automatically between light and dark mode.
+ */
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-surface-active: var(--bg-surface-active);
+
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-inverse: var(--text-inverse);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-tint: var(--brand-primary-tint);
+
+  --color-paper: var(--paper-accent);
+  --color-paper-tint: var(--paper-tint);
+  --color-paper-line: var(--paper-border);
+
+  --color-bull: var(--market-bull);
+  --color-bull-hover: var(--market-bull-hover);
+  --color-bull-tint: var(--market-bull-tint);
+
+  --color-bear: var(--market-bear);
+  --color-bear-hover: var(--market-bear-hover);
+  --color-bear-tint: var(--market-bear-tint);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+}

@@ -1,0 +1,92 @@
+/*
+ * ZeroRisk color palette. Single source of truth; documented in README.md.
+ * Light mode is the default. Dark mode ("Obsidian Terminal") applies when
+ * <html data-theme="dark"> is set.
+ */
+:root {
+  /* LIGHT MODE ("Institutional Crisp") */
+
+  /* Backgrounds & Surfaces */
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F1F5F9;
+  --bg-surface-active: #E2E8F0;
+
+  /* Borders & Dividers */
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Typography */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-inverse: #FFFFFF;
+
+  /* Brand & Interactive Accents */
+  --brand-primary: #1E40AF;
+  --brand-primary-hover: #1E3A8A;
+  --brand-primary-tint: rgba(30, 64, 175, 0.08);
+
+  /* Paper Trading Mode Indicator */
+  --paper-accent: #B45309;
+  --paper-tint: rgba(180, 83, 9, 0.10);
+  --paper-border: rgba(180, 83, 9, 0.25);
+
+  /* Semantic Market Colors */
+  --market-bull: #059669;
+  --market-bull-hover: #047857;
+  --market-bull-tint: rgba(5, 150, 105, 0.10);
+
+  --market-bear: #DC2626;
+  --market-bear-hover: #B91C1C;
+  --market-bear-tint: rgba(220, 38, 38, 0.10);
+
+  /* Chart Specific */
+  --chart-grid: #F1F5F9;
+  --chart-crosshair: #94A3B8;
+  --chart-volume-bull: rgba(5, 150, 105, 0.25);
+  --chart-volume-bear: rgba(220, 38, 38, 0.25);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"],
+.dark {
+  /* DARK MODE ("Obsidian Terminal") */
+
+  --bg-canvas: #0B0E11;
+  --bg-surface: #131722;
+  --bg-surface-subtle: #1E222D;
+  --bg-surface-active: #2A2E39;
+
+  --border-subtle: #2A2E39;
+  --border-strong: #363A45;
+
+  --text-primary: #E2E8F0;
+  --text-secondary: #848E9C;
+  --text-muted: #475569;
+  --text-inverse: #FFFFFF;
+
+  --brand-primary: #2563EB;
+  --brand-primary-hover: #1D4ED8;
+  --brand-primary-tint: rgba(37, 99, 235, 0.15);
+
+  --paper-accent: #F59E0B;
+  --paper-tint: rgba(217, 119, 6, 0.14);
+  --paper-border: rgba(217, 119, 6, 0.30);
+
+  --market-bull: #0ECB81;
+  --market-bull-hover: #0BB572;
+  --market-bull-tint: rgba(14, 203, 129, 0.12);
+
+  --market-bear: #F6465D;
+  --market-bear-hover: #E0354C;
+  --market-bear-tint: rgba(246, 70, 93, 0.12);
+
+  --chart-grid: #1E222D;
+  --chart-crosshair: #475569;
+  --chart-volume-bull: rgba(14, 203, 129, 0.22);
+  --chart-volume-bear: rgba(246, 70, 93, 0.22);
+
+  color-scheme: dark;
+}
