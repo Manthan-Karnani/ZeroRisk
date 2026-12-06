@@ -3,9 +3,12 @@ package com.zerorisk.auth;
 import com.zerorisk.auth.dto.AuthResponse;
 import com.zerorisk.auth.dto.LoginRequest;
 import com.zerorisk.auth.dto.RegisterRequest;
+import com.zerorisk.auth.lockout.LoginAttemptService;
+import com.zerorisk.auth.lockout.LoginAttemptService.FailedLogin;
 import com.zerorisk.user.User;
 import com.zerorisk.user.UserRepository;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +18,12 @@ public class AuthService {
 
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
+    private final LoginAttemptService loginAttempts;
 
-    public AuthService(UserRepository users, PasswordEncoder passwordEncoder) {
+    public AuthService(UserRepository users, PasswordEncoder passwordEncoder, LoginAttemptService loginAttempts) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
+        this.loginAttempts = loginAttempts;
     }
 
     @Transactional
@@ -39,14 +44,36 @@ public class AuthService {
         return new AuthResponse(user.getId(), user.getUsername());
     }
 
-    @Transactional(readOnly = true)
+    // Not @Transactional: each step of the lock-out check commits on its own, so a
+    // failed attempt is saved even though this method then throws an exception.
     public AuthResponse login(LoginRequest request) {
-        User user = users.findByUsernameIgnoreCase(request.username().trim())
-                .orElseThrow(InvalidCredentialsException::new);
+        String username = request.username().trim();
 
-        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
-            throw new InvalidCredentialsException();
+        // 1. Locked? Refuse straight away, without even checking the password.
+        loginAttempts.ensureNotLocked(username);
+
+        // 2. Check the password. An unknown username counts as a wrong password.
+        User user = users.findByUsernameIgnoreCase(username).orElse(null);
+        if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            FailedLogin failure = recordFailure(username);
+            if (failure.locked()) {
+                throw loginAttempts.lockedUntil(failure.lockedUntil());
+            }
+            throw new InvalidCredentialsException(failure.attemptsLeft());
         }
+
+        // 3. Correct password: forget the earlier mistakes.
+        loginAttempts.recordSuccess(username);
         return new AuthResponse(user.getId(), user.getUsername());
+    }
+
+    private FailedLogin recordFailure(String username) {
+        try {
+            return loginAttempts.recordFailure(username);
+        } catch (DataIntegrityViolationException | PessimisticLockingFailureException e) {
+            // Two first-ever mistakes for the same name at the same moment both tried to
+            // create its row. One lost; by now the row exists, so counting again works.
+            return loginAttempts.recordFailure(username);
+        }
     }
 }
