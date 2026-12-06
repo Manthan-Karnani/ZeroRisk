@@ -22,6 +22,8 @@ ZeroRisk/
 │       ├── main.ts           Login page logic
 │       ├── lib/api.ts        Calls to the backend API
 │       ├── lib/theme.ts      Light / dark mode switch
+│       ├── lib/hero-chart.ts Animated (simulated) chart on the login page
+│       ├── lib/status-bar.ts IST clock + NSE open/closed status
 │       └── styles/
 │           ├── theme.css     Color palette (CSS variables)
 │           └── main.css      Tailwind setup + palette-to-Tailwind mapping

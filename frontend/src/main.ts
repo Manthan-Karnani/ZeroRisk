@@ -1,4 +1,6 @@
 import { ApiError, login, register, type AuthUser } from "./lib/api";
+import { mountHeroChart } from "./lib/hero-chart";
+import { mountStatusBar } from "./lib/status-bar";
 import { getTheme, toggleTheme } from "./lib/theme";
 
 type Mode = "login" | "register";
@@ -20,9 +22,11 @@ const confirmGroup = el<HTMLDivElement>("confirm-group");
 const passwordHint = el<HTMLParagraphElement>("password-hint");
 const submitBtn = el<HTMLButtonElement>("submit-btn");
 const message = el<HTMLDivElement>("form-message");
-const tabLogin = el<HTMLButtonElement>("tab-login");
-const tabRegister = el<HTMLButtonElement>("tab-register");
-const switchHint = el<HTMLParagraphElement>("switch-hint");
+const submitLabel = el<HTMLSpanElement>("submit-label");
+const formTitle = el<HTMLHeadingElement>("form-title");
+const formSubtitle = el<HTMLParagraphElement>("form-subtitle");
+const switchText = el<HTMLSpanElement>("switch-text");
+const switchLink = el<HTMLButtonElement>("switch-link");
 const themeToggle = el<HTMLButtonElement>("theme-toggle");
 
 let mode: Mode = "login";
@@ -62,21 +66,38 @@ function clearMessage(): void {
 
 /* ---------- Sign in / Create account switch ---------- */
 
-const ACTIVE_TAB = ["bg-surface-active", "text-ink"];
-const INACTIVE_TAB = ["text-ink-secondary", "hover:text-ink"];
-
-function setTabState(tab: HTMLButtonElement, active: boolean): void {
-  tab.setAttribute("aria-selected", String(active));
-  tab.classList.remove(...ACTIVE_TAB, ...INACTIVE_TAB);
-  tab.classList.add(...(active ? ACTIVE_TAB : INACTIVE_TAB));
-}
+const COPY = {
+  login: {
+    title: "Sign in",
+    subtitle: "Welcome back. Pick up where you left off.",
+    submit: "Sign in",
+    busy: "Signing in...",
+    switchText: "New to ZeroRisk?",
+    switchLink: "Create an account",
+    pageTitle: "ZeroRisk | Sign in",
+  },
+  register: {
+    title: "Create your account",
+    subtitle: "Get started with virtual capital in under a minute.",
+    submit: "Create account",
+    busy: "Creating account...",
+    switchText: "Already have an account?",
+    switchLink: "Sign in",
+    pageTitle: "ZeroRisk | Create account",
+  },
+} as const;
 
 function setMode(next: Mode): void {
   mode = next;
   const isRegister = mode === "register";
+  const copy = COPY[mode];
 
-  setTabState(tabLogin, !isRegister);
-  setTabState(tabRegister, isRegister);
+  formTitle.textContent = copy.title;
+  formSubtitle.textContent = copy.subtitle;
+  submitLabel.textContent = copy.submit;
+  switchText.textContent = copy.switchText;
+  switchLink.textContent = copy.switchLink;
+  document.title = copy.pageTitle;
 
   confirmGroup.classList.toggle("hidden", !isRegister);
   passwordHint.classList.toggle("hidden", !isRegister);
@@ -84,20 +105,13 @@ function setMode(next: Mode): void {
   confirmInput.value = "";
   passwordInput.autocomplete = isRegister ? "new-password" : "current-password";
 
-  submitBtn.textContent = isRegister ? "Create account" : "Sign in";
-  switchHint.innerHTML = isRegister
-    ? 'Already have an account? <button type="button" id="switch-link" class="font-medium text-brand hover:underline">Sign in</button>'
-    : 'New to ZeroRisk? <button type="button" id="switch-link" class="font-medium text-brand hover:underline">Create an account</button>';
-  el<HTMLButtonElement>("switch-link").addEventListener("click", () =>
-    setMode(isRegister ? "login" : "register"),
-  );
-
-  document.title = isRegister ? "ZeroRisk | Create account" : "ZeroRisk | Sign in";
   clearMessage();
 }
 
-tabLogin.addEventListener("click", () => setMode("login"));
-tabRegister.addEventListener("click", () => setMode("register"));
+switchLink.addEventListener("click", () => {
+  setMode(mode === "login" ? "register" : "login");
+  usernameInput.focus();
+});
 
 /* ---------- Show / hide password ---------- */
 
@@ -134,11 +148,7 @@ function validate(username: string, password: string): string | null {
 
 function setBusy(busy: boolean): void {
   submitBtn.disabled = busy;
-  if (busy) {
-    submitBtn.textContent = mode === "register" ? "Creating account..." : "Signing in...";
-  } else {
-    submitBtn.textContent = mode === "register" ? "Create account" : "Sign in";
-  }
+  submitLabel.textContent = busy ? COPY[mode].busy : COPY[mode].submit;
 }
 
 function onSignedIn(user: AuthUser, created: boolean): void {
@@ -147,6 +157,11 @@ function onSignedIn(user: AuthUser, created: boolean): void {
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
   form.reset();
   if (created) setMode("login");
+
+/* ---------- Hero chart and status bar ---------- */
+
+mountHeroChart(el<HTMLDivElement>("hero-chart"));
+mountStatusBar(el<HTMLSpanElement>("ist-clock"), el<HTMLSpanElement>("market-status"), el<HTMLSpanElement>("market-dot"));
   showMessage(
     "success",
     created
@@ -181,3 +196,8 @@ form.addEventListener("submit", async (event) => {
 });
 
 setMode("login");
+
+/* ---------- Hero chart and status bar ---------- */
+
+mountHeroChart(el<HTMLDivElement>("hero-chart"));
+mountStatusBar(el<HTMLSpanElement>("ist-clock"), el<HTMLSpanElement>("market-status"), el<HTMLSpanElement>("market-dot"));

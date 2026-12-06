@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @import "./theme.css";
 
 /* "dark:" utilities follow our data-theme attribute instead of the OS setting. */
@@ -39,7 +41,8 @@
   --color-bear-hover: var(--market-bear-hover);
   --color-bear-tint: var(--market-bear-tint);
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -47,4 +50,38 @@
   body {
     @apply bg-canvas text-ink font-sans antialiased;
   }
+}
+
+/* ---------- Login page backdrop ---------- */
+
+/* Fine dot grid with wider hairline columns, like a trading terminal canvas. */
+.terminal-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--border-subtle) 1px, transparent 0),
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 24px 24px, 192px 192px, 192px 192px;
+  background-position: 0 0, -1px 0, 0 -1px;
+}
+
+/* Fade the grid out toward the edges so it does not compete with the content. */
+.terminal-grid-fade {
+  mask-image: radial-gradient(ellipse 80% 70% at 40% 55%, #000 30%, transparent 100%);
+}
+
+@keyframes chart-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up { animation: none; }
 }
