@@ -7,7 +7,7 @@ with no real money involved. Futures & Options will be added later.
 
 | Layer    | Technology                                              |
 |----------|---------------------------------------------------------|
-| Frontend | HTML, Tailwind CSS v4, TypeScript, built with Vite      |
+| Frontend | React 19, React Router, Tailwind CSS v4, TypeScript, built with Vite |
 | Backend  | Java 21+, Spring Boot 4                                 |
 | Database | MySQL 8+                                                |
 
@@ -15,20 +15,20 @@ with no real money involved. Futures & Options will be added later.
 
 ```
 ZeroRisk/
-├── frontend/                 HTML + Tailwind + TypeScript (Vite)
-│   ├── index.html            Login / create-account page
-│   ├── home.html             Home page (signed-in users only)
-│   ├── news.html             Today's News (signed-in users only)
+├── frontend/                 React + Tailwind + TypeScript (Vite), single-page app
+│   ├── index.html            The only HTML page; React draws every screen inside it
 │   ├── vite.config.ts        Dev server; forwards /api to the backend
 │   └── src/
-│       ├── main.ts           Login page logic
-│       ├── home.ts           Home page logic
-│       ├── news.ts           News page logic
-│       ├── lib/signed-in-page.ts  Shared setup for signed-in pages (session check, sign out)
+│       ├── main.tsx          Starts React and the router
+│       ├── App.tsx           Routes: / (sign in), /home, /news
+│       ├── pages/            SignInPage, HomePage, NewsPage
+│       ├── components/       Shared UI: SignedInLayout (session check, top bar, sign out),
+│       │                     Sidebar, StatusBar, ThemeToggle, Ticker, HeroChart, NewsCard
+│       ├── hooks/            useDocumentTitle, useSignedInUser
 │       ├── lib/api.ts        Calls to the backend API
 │       ├── lib/theme.ts      Light / dark mode switch
 │       ├── lib/hero-chart.ts Animated (simulated) chart on the login page
-│       ├── lib/status-bar.ts IST clock + NSE open/closed status
+│       ├── lib/market-clock.ts IST clock + NSE open/closed status
 │       └── styles/
 │           ├── theme.example.css  Placeholder color palette (used if theme.css is missing)
 │           └── main.css      Tailwind setup + color-variable-to-Tailwind mapping

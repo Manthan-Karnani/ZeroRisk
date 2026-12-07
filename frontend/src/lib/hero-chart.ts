@@ -64,7 +64,8 @@ function gridLevels(min: number, max: number, count: number): number[] {
   return levels;
 }
 
-export function mountHeroChart(container: HTMLElement): void {
+/** Draws the chart into the container. Returns a function that stops it (timers and resize watching). */
+export function mountHeroChart(container: HTMLElement): () => void {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const walk = new PriceWalk(20261206, 2400);
   const data = Array.from({ length: POINTS }, () => walk.next());
@@ -173,12 +174,15 @@ export function mountHeroChart(container: HTMLElement): void {
   }
 
   render();
-  new ResizeObserver(() => render()).observe(container);
+  const resizeObserver = new ResizeObserver(() => render());
+  resizeObserver.observe(container);
 
+  let startTimer: number | undefined;
+  let tickTimer: number | undefined;
   if (!reduceMotion) {
     // Start "live" ticks once the draw-in animation is done.
-    window.setTimeout(() => {
-      window.setInterval(() => {
+    startTimer = window.setTimeout(() => {
+      tickTimer = window.setInterval(() => {
         if (document.hidden) return;
         data.push(walk.next());
         data.shift();
@@ -186,4 +190,10 @@ export function mountHeroChart(container: HTMLElement): void {
       }, TICK_MS);
     }, 2600);
   }
+
+  return () => {
+    resizeObserver.disconnect();
+    window.clearTimeout(startTimer);
+    window.clearInterval(tickTimer);
+  };
 }

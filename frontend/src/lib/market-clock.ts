@@ -1,5 +1,5 @@
 /*
- * Bottom status bar: live IST clock and NSE market session status.
+ * IST clock and NSE market session status, shown in the bottom status bar.
  * NSE equity session: Monday to Friday, 09:15 to 15:30 IST.
  * Exchange holidays are not taken into account yet.
  */
@@ -24,20 +24,17 @@ function nowInIst(): { weekday: string; hour: number; minute: number; time: stri
   };
 }
 
-export function mountStatusBar(clock: HTMLElement, status: HTMLElement, dot: HTMLElement): void {
-  function update(): void {
-    const ist = nowInIst();
-    clock.textContent = ist.time;
+export interface MarketClock {
+  /** Current IST time, "HH:MM:SS". */
+  time: string;
+  /** True during the NSE equity session. */
+  open: boolean;
+}
 
-    const minutes = ist.hour * 60 + ist.minute;
-    const weekday = !["Sat", "Sun"].includes(ist.weekday);
-    const open = weekday && minutes >= 9 * 60 + 15 && minutes < 15 * 60 + 30;
-
-    status.textContent = open ? "Open" : "Closed";
-    status.className = open ? "text-bull" : "text-ink-secondary";
-    dot.className = `h-1.5 w-1.5 rounded-full ${open ? "bg-bull" : "bg-ink-muted"}`;
-  }
-
-  update();
-  window.setInterval(update, 1000);
+export function readMarketClock(): MarketClock {
+  const ist = nowInIst();
+  const minutes = ist.hour * 60 + ist.minute;
+  const weekday = !["Sat", "Sun"].includes(ist.weekday);
+  const open = weekday && minutes >= 9 * 60 + 15 && minutes < 15 * 60 + 30;
+  return { time: ist.time, open };
 }
