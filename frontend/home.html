@@ -59,8 +59,47 @@
         </div>
       </header>
 
-      <!-- Intentionally empty for now: the dashboard goes here. -->
-      <main id="home-main" class="relative z-10 flex-1"></main>
+      <div class="relative z-10 flex flex-1">
+        <!-- Left sidebar: icons only on small screens, icons + labels from md up. -->
+        <aside class="w-14 shrink-0 border-r border-line bg-surface/60 md:w-56" aria-label="Main navigation">
+          <nav class="flex flex-col gap-1 p-2 md:p-3">
+            <p class="mb-2 hidden px-3 pt-2 font-mono text-[10px] tracking-widest text-ink-muted uppercase md:block">Menu</p>
+
+            <!-- Current page: aria-current marks it; the active style is the brand tint. -->
+            <a href="/home.html" aria-current="page" title="Dashboard" class="nav-link">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1" />
+                <rect x="14" y="3" width="7" height="5" rx="1" />
+                <rect x="14" y="12" width="7" height="9" rx="1" />
+                <rect x="3" y="16" width="7" height="5" rx="1" />
+              </svg>
+              <span class="hidden md:inline">Dashboard</span>
+            </a>
+
+            <!-- Market page: not built yet. -->
+            <a href="/market.html" title="Market" class="nav-link">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="M7 14l4-4 4 4 5-6" />
+              </svg>
+              <span class="hidden md:inline">Market</span>
+            </a>
+
+            <!-- News page: not built yet. -->
+            <a href="/news.html" title="News" class="nav-link">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h13v16H6a2 2 0 0 1-2-2V4z" />
+                <path d="M17 8h3v10a2 2 0 0 1-2 2h-1" />
+                <path d="M8 8h5M8 12h5M8 16h3" />
+              </svg>
+              <span class="hidden md:inline">News</span>
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Intentionally empty for now: the dashboard goes here. -->
+        <main id="home-main" class="flex-1"></main>
+      </div>
 
       <!-- Status bar -->
       <footer class="relative z-10 flex flex-wrap items-center justify-end gap-x-6 gap-y-1 border-t border-line bg-canvas/80 px-6 py-2.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase backdrop-blur-sm sm:px-10">

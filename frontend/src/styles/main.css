@@ -156,3 +156,22 @@
 @media (prefers-reduced-motion: reduce) {
   .ticker-track { animation: none; }
 }
+
+/* ---------- Sidebar navigation (signed-in pages) ---------- */
+
+.nav-link {
+  @apply flex items-center justify-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-ink-secondary transition-colors md:justify-start;
+}
+
+.nav-link:hover {
+  @apply bg-surface-subtle text-ink;
+}
+
+.nav-link:focus-visible {
+  @apply outline-2 outline-offset-2 outline-brand;
+}
+
+/* The page the user is on. */
+.nav-link[aria-current="page"] {
+  @apply bg-brand-tint text-brand;
+}
