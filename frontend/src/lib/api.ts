@@ -17,6 +17,19 @@ export class ApiError extends Error {
   }
 }
 
+/** For errors where the backend sent no message of its own. */
+function fallbackMessage(status: number): string {
+  if (status === 404) {
+    // The endpoint does not exist: almost always a backend started before this feature was added.
+    return "The server does not have this feature yet. Restart the backend so it runs the latest code.";
+  }
+  if (status >= 500) {
+    // Includes the dev server's proxy failing to reach the backend.
+    return `The server had a problem (HTTP ${status}). Check that the backend is running, then try again.`;
+  }
+  return `Something went wrong (HTTP ${status}). Please try again.`;
+}
+
 async function request<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
   let response: Response;
   try {
@@ -36,7 +49,7 @@ async function request<T>(method: "GET" | "POST", path: string, body?: unknown):
     const message =
       data && typeof data === "object" && "message" in data && typeof data.message === "string"
         ? data.message
-        : "Something went wrong. Please try again.";
+        : fallbackMessage(response.status);
     throw new ApiError(response.status, message);
   }
   return data as T;
@@ -62,4 +75,29 @@ export async function currentUser(): Promise<AuthUser | null> {
 
 export async function logout(): Promise<void> {
   await request<null>("POST", "/api/auth/logout");
+}
+
+export interface NewsItem {
+  title: string;
+  description: string | null;
+  url: string;
+  imageUrl: string | null;
+  source: string | null;
+  publishedAt: string;
+  /** "in" (India) or "us" (fallback when there is no Indian news). */
+  market: string;
+  symbols: string[];
+}
+
+export interface NewsResponse {
+  /** Today's date in IST, e.g. "2026-12-07". */
+  date: string;
+  /** Last successful update today, or null if none yet. */
+  updatedAt: string | null;
+  articles: NewsItem[];
+}
+
+/** Today's news from our backend (which caches Marketaux; this never calls Marketaux directly). */
+export function fetchNews(): Promise<NewsResponse> {
+  return request<NewsResponse>("GET", "/api/news");
 }

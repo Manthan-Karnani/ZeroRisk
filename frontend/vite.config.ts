@@ -15,12 +15,13 @@ export default defineConfig({
       "@theme": `${stylesDir}${themeFile}`,
     },
   },
-  // Two pages: sign in (index.html) and the signed-in home page (home.html).
+  // Pages: sign in (index.html), and the signed-in pages home.html and news.html.
   build: {
     rolldownOptions: {
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         home: fileURLToPath(new URL("./home.html", import.meta.url)),
+        news: fileURLToPath(new URL("./news.html", import.meta.url)),
       },
     },
   },
