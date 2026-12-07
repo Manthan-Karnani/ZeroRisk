@@ -1,13 +1,13 @@
-import { ApiError, login, register, type AuthUser } from "./lib/api";
+import { ApiError, currentUser, login, register } from "./lib/api";
 import { mountHeroChart } from "./lib/hero-chart";
 import { mountStatusBar } from "./lib/status-bar";
-import { getTheme, toggleTheme } from "./lib/theme";
+import { mountThemeToggle } from "./lib/theme";
 import { mountTicker } from "./lib/ticker";
 
 type Mode = "login" | "register";
 
 const USERNAME_PATTERN = /^[A-Za-z0-9 ._-]+$/;
-const SESSION_KEY = "zr-user";
+const HOME_PAGE = "/home.html";
 
 function el<T extends HTMLElement>(id: string): T {
   const node = document.getElementById(id);
@@ -30,22 +30,20 @@ const switchText = el<HTMLSpanElement>("switch-text");
 const switchLink = el<HTMLButtonElement>("switch-link");
 const themeToggle = el<HTMLButtonElement>("theme-toggle");
 
+// Already signed in (e.g. coming back later)? Skip the form and go straight home.
+currentUser()
+  .then((user) => {
+    if (user) window.location.replace(HOME_PAGE);
+  })
+  .catch(() => {
+    // Backend unreachable: stay here; the form reports it when used.
+  });
+
 let mode: Mode = "login";
 
 /* ---------- Theme ---------- */
 
-function syncThemeLabel(): void {
-  themeToggle.setAttribute(
-    "aria-label",
-    getTheme() === "dark" ? "Switch to light mode" : "Switch to dark mode",
-  );
-}
-
-themeToggle.addEventListener("click", () => {
-  toggleTheme();
-  syncThemeLabel();
-});
-syncThemeLabel();
+mountThemeToggle(themeToggle);
 
 /* ---------- Messages ---------- */
 
@@ -152,18 +150,12 @@ function setBusy(busy: boolean): void {
   submitLabel.textContent = busy ? COPY[mode].busy : COPY[mode].submit;
 }
 
-function onSignedIn(user: AuthUser, created: boolean): void {
-  // Temporary: remember who is signed in for this browser tab.
-  // This will be replaced by proper session tokens when the dashboard is built.
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+function onRegistered(username: string): void {
   form.reset();
-  if (created) setMode("login");
-  showMessage(
-    "success",
-    created
-      ? `Account created. Welcome to ZeroRisk, ${user.username}.`
-      : `Signed in as ${user.username}.`,
-  );
+  setMode("login");
+  usernameInput.value = username;
+  showMessage("success", `Account created. Welcome to ZeroRisk, ${username}. Sign in to continue.`);
+  passwordInput.focus();
 }
 
 form.addEventListener("submit", async (event) => {
@@ -182,13 +174,20 @@ form.addEventListener("submit", async (event) => {
   setBusy(true);
   try {
     const credentials = { username, password };
-    const user = mode === "register" ? await register(credentials) : await login(credentials);
-    onSignedIn(user, mode === "register");
+    if (mode === "register") {
+      const user = await register(credentials);
+      onRegistered(user.username);
+    } else {
+      await login(credentials);
+      // The backend has set the session cookie; the home page takes it from here.
+      // Stay busy (button disabled) while the next page loads.
+      window.location.replace(HOME_PAGE);
+      return;
+    }
   } catch (err) {
     showMessage("error", err instanceof ApiError ? err.message : "Something went wrong. Please try again.");
-  } finally {
-    setBusy(false);
   }
+  setBusy(false);
 });
 
 setMode("login");

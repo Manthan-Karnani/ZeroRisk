@@ -17,13 +17,14 @@ export class ApiError extends Error {
   }
 }
 
-async function postJson<T>(path: string, body: unknown): Promise<T> {
+async function request<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
   let response: Response;
   try {
+    // Same-origin requests send the session cookie automatically.
     response = await fetch(path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      method,
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0, "Cannot reach the server. Please check that the backend is running.");
@@ -42,9 +43,23 @@ async function postJson<T>(path: string, body: unknown): Promise<T> {
 }
 
 export function login(credentials: Credentials): Promise<AuthUser> {
-  return postJson<AuthUser>("/api/auth/login", credentials);
+  return request<AuthUser>("POST", "/api/auth/login", credentials);
 }
 
 export function register(credentials: Credentials): Promise<AuthUser> {
-  return postJson<AuthUser>("/api/auth/register", credentials);
+  return request<AuthUser>("POST", "/api/auth/register", credentials);
+}
+
+/** The signed-in user, or null when nobody is signed in. */
+export async function currentUser(): Promise<AuthUser | null> {
+  try {
+    return await request<AuthUser>("GET", "/api/auth/me");
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) return null;
+    throw err;
+  }
+}
+
+export async function logout(): Promise<void> {
+  await request<null>("POST", "/api/auth/logout");
 }

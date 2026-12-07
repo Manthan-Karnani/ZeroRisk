@@ -67,6 +67,16 @@ public class AuthService {
         return new AuthResponse(user.getId(), user.getUsername());
     }
 
+    /** The user behind a session's user id. Fails if there is none, or the account no longer exists. */
+    public AuthResponse currentUser(Long userId) {
+        if (userId == null) {
+            throw new NotSignedInException();
+        }
+        return users.findById(userId)
+                .map(user -> new AuthResponse(user.getId(), user.getUsername()))
+                .orElseThrow(NotSignedInException::new);
+    }
+
     private FailedLogin recordFailure(String username) {
         try {
             return loginAttempts.recordFailure(username);

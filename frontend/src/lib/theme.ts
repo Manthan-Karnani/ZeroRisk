@@ -16,3 +16,15 @@ export function toggleTheme(): Theme {
   setTheme(next);
   return next;
 }
+
+/** Wires a light / dark switch button and keeps its label in step. */
+export function mountThemeToggle(button: HTMLButtonElement): void {
+  const syncLabel = (): void => {
+    button.setAttribute("aria-label", getTheme() === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  };
+  button.addEventListener("click", () => {
+    toggleTheme();
+    syncLabel();
+  });
+  syncLabel();
+}

@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -18,6 +19,7 @@ import org.springframework.web.context.WebApplicationContext;
 import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -323,5 +325,53 @@ class AuthControllerTest {
         String withWrong = login("Zoya", "wrong").andReturn().getResponse().getContentAsString();
         String withRight = login("Zoya", "secret123").andReturn().getResponse().getContentAsString();
         assertThat(withWrong).isEqualTo(withRight);
+    }
+
+    @Test
+    void meIsUnauthorizedWithoutSignIn() throws Exception {
+        mvc.perform(get("/api/auth/me"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.message").value("You are not signed in."));
+    }
+
+    @Test
+    void signInKeepsUserSignedInUntilLogout() throws Exception {
+        registerUser("Kiran", "secret123");
+
+        MockHttpSession session = (MockHttpSession) login("kiran", "secret123")
+                .andExpect(status().isOk())
+                .andReturn().getRequest().getSession(false);
+        assertThat(session).isNotNull();
+
+        mvc.perform(get("/api/auth/me").session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value("Kiran"));
+
+        mvc.perform(post("/api/auth/logout").session(session))
+                .andExpect(status().isNoContent());
+        assertThat(session.isInvalid()).isTrue();
+    }
+
+    @Test
+    void failedLoginDoesNotSignIn() throws Exception {
+        registerUser("Ravi", "secret123");
+        assertThat(login("Ravi", "wrong").andReturn().getRequest().getSession(false)).isNull();
+    }
+
+    @Test
+    void signInReplacesAnEarlierSession() throws Exception {
+        // Session fixation: a session that existed before sign-in must not become the signed-in one.
+        registerUser("Meera", "secret123");
+        MockHttpSession before = new MockHttpSession();
+
+        MockHttpSession after = (MockHttpSession) mvc.perform(post("/api/auth/login")
+                        .session(before)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body("Meera", "secret123")))
+                .andExpect(status().isOk())
+                .andReturn().getRequest().getSession(false);
+
+        assertThat(before.isInvalid()).isTrue();
+        assertThat(after).isNotNull().isNotSameAs(before);
     }
 }

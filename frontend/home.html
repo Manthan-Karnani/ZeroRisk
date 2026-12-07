@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZeroRisk | Home</title>
+    <link rel="icon" href="data:," />
+    <!-- Apply the saved theme before the page paints, so there is no flash. Dark is the default here. -->
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("zr-theme") === "light" ? "light" : "dark";
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="min-h-screen overflow-x-hidden">
+    <!-- Hidden until the session is confirmed, so a signed-out visitor never sees this page. -->
+    <div id="app" class="invisible relative flex min-h-screen flex-col">
+      <!-- Top bar -->
+      <header class="relative z-10 flex items-center justify-between border-b border-line px-6 py-4 sm:px-10">
+        <a href="/home.html" class="flex items-center" aria-label="ZeroRisk home">
+          <span class="text-lg font-semibold tracking-tight text-ink">
+            Zero<span class="text-ink-secondary">Risk</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <span class="hidden font-mono text-[11px] tracking-wider text-ink-secondary uppercase sm:inline">
+            <span class="text-ink-muted">Signed in as</span>
+            <span id="username" class="ml-1 text-ink"></span>
+          </span>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            aria-label="Switch to light mode"
+          >
+            <!-- Moon: shown in light mode -->
+            <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <!-- Sun: shown in dark mode -->
+            <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+
+          <button
+            id="logout-btn"
+            type="button"
+            class="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface px-3 font-mono text-[11px] tracking-wider text-ink-secondary uppercase transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+            </svg>
+            Sign out
+          </button>
+        </div>
+      </header>
+
+      <!-- Intentionally empty for now: the dashboard goes here. -->
+      <main id="home-main" class="relative z-10 flex-1"></main>
+
+      <!-- Status bar -->
+      <footer class="relative z-10 flex flex-wrap items-center justify-end gap-x-6 gap-y-1 border-t border-line bg-canvas/80 px-6 py-2.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase backdrop-blur-sm sm:px-10">
+        <span class="flex items-center gap-2">
+          NSE
+          <span id="market-dot" class="h-1.5 w-1.5 rounded-full bg-ink-muted"></span>
+          <span id="market-status">--</span>
+        </span>
+        <span>IST <span id="ist-clock" class="text-ink-secondary">--:--:--</span></span>
+        <span>v0.1.0</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/home.ts"></script>
+  </body>
+</html>

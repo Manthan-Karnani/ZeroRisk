@@ -15,6 +15,15 @@ export default defineConfig({
       "@theme": `${stylesDir}${themeFile}`,
     },
   },
+  // Two pages: sign in (index.html) and the signed-in home page (home.html).
+  build: {
+    rolldownOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        home: fileURLToPath(new URL("./home.html", import.meta.url)),
+      },
+    },
+  },
   server: {
     port: 5173,
     // Any request to /api/... is forwarded to the Spring Boot backend.

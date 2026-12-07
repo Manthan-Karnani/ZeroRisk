@@ -3,8 +3,10 @@ package com.zerorisk.auth;
 import com.zerorisk.auth.dto.AuthResponse;
 import com.zerorisk.auth.dto.LoginRequest;
 import com.zerorisk.auth.dto.RegisterRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,9 +18,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final UserSession session;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, UserSession session) {
         this.authService = authService;
+        this.session = session;
     }
 
     @PostMapping("/register")
@@ -28,7 +32,21 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public AuthResponse login(@Valid @RequestBody LoginRequest request) {
-        return authService.login(request);
+    public AuthResponse login(@Valid @RequestBody LoginRequest request, HttpServletRequest http) {
+        AuthResponse user = authService.login(request);
+        session.signIn(http, user.id());
+        return user;
+    }
+
+    /** Who is signed in. 401 when nobody is. */
+    @GetMapping("/me")
+    public AuthResponse me(HttpServletRequest http) {
+        return authService.currentUser(session.userId(http));
+    }
+
+    @PostMapping("/logout")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void logout(HttpServletRequest http) {
+        session.signOut(http);
     }
 }

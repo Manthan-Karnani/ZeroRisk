@@ -1,6 +1,7 @@
 package com.zerorisk.common;
 
 import com.zerorisk.auth.InvalidCredentialsException;
+import com.zerorisk.auth.NotSignedInException;
 import com.zerorisk.auth.UsernameTakenException;
 import com.zerorisk.auth.lockout.AccountLockedException;
 import org.springframework.http.HttpHeaders;
@@ -41,6 +42,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidCredentialsException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ApiError handleInvalidCredentials(InvalidCredentialsException e) {
+        return new ApiError(e.getMessage());
+    }
+
+    @ExceptionHandler(NotSignedInException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ApiError handleNotSignedIn(NotSignedInException e) {
         return new ApiError(e.getMessage());
     }
 
