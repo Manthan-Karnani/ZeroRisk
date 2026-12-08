@@ -45,133 +45,33 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/*
+ * Animations, available as utilities: animate-fade-up, animate-ticker, animate-chart-draw.
+ * Keyframes cannot be written as classes, so they live here in Tailwind's theme.
+ */
+@theme {
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-ticker: ticker-scroll 95s linear infinite;
+  --animate-chart-draw: chart-draw 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ticker-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @keyframes chart-draw {
+    to { stroke-dashoffset: 0; }
+  }
+}
+
 @layer base {
   html,
   body {
     @apply bg-canvas text-ink font-sans antialiased;
   }
-}
-
-/* ---------- Login page backdrop ---------- */
-
-/* Fine dot grid with wider hairline columns, like a trading terminal canvas. */
-.terminal-grid {
-  background-image:
-    radial-gradient(circle at 1px 1px, var(--border-subtle) 1px, transparent 0),
-    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-  background-size: 24px 24px, 192px 192px, 192px 192px;
-  background-position: 0 0, -1px 0, 0 -1px;
-}
-
-/* Fade the grid out toward the edges so it does not compete with the content. */
-.terminal-grid-fade {
-  mask-image: radial-gradient(ellipse 80% 70% at 40% 55%, #000 30%, transparent 100%);
-}
-
-@keyframes chart-draw {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-up { animation: none; }
-}
-
-/* ---------- Ticker banner ---------- */
-
-.ticker {
-  overflow: hidden;
-  /* Soft fade at both ends, like an exchange display board. */
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  height: 100%;
-  animation: ticker-scroll 95s linear infinite;
-  /* Keep the movement on the GPU so it glides instead of stepping pixel by pixel. */
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translate3d(0, 0, 0);
-}
-
-/* Hovering pauses the tape so a name can be read. */
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-.ticker-copy {
-  display: flex;
-  align-items: center;
-}
-
-.ticker-item {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  cursor: default;
-  transition: color 0.15s;
-}
-
-.ticker-item:hover {
-  color: var(--text-primary);
-}
-
-/* Small dot between names */
-.ticker-item::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  margin-left: 2.5rem;
-  border-radius: 9999px;
-  background: var(--market-bull);
-}
-
-/* Alternate green / red dots, using the theme's market colors. */
-.ticker-item:nth-child(even)::after {
-  background: var(--market-bear);
-}
-
-@keyframes ticker-scroll {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
-}
-
-/* ---------- Sidebar navigation (signed-in pages) ---------- */
-
-.nav-link {
-  @apply flex items-center justify-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-ink-secondary transition-colors md:justify-start;
-}
-
-.nav-link:hover {
-  @apply bg-surface-subtle text-ink;
-}
-
-.nav-link:focus-visible {
-  @apply outline-2 outline-offset-2 outline-brand;
-}
-
-/* The page the user is on. */
-.nav-link[aria-current="page"] {
-  @apply bg-brand-tint text-brand;
 }

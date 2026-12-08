@@ -7,7 +7,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
   const [imageBroken, setImageBroken] = useState(false);
 
   return (
-    <li className="animate-fade-up">
+    <li className="animate-fade-up motion-reduce:animate-none">
       <a
         href={item.url}
         target="_blank"

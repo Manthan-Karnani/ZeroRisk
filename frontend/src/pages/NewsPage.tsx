@@ -55,7 +55,7 @@ export function NewsPage() {
   return (
     <main className="min-w-0 flex-1 overflow-y-auto px-4 py-8 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-4xl">
-        <div className="animate-fade-up mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+        <div className="animate-fade-up mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6 motion-reduce:animate-none">
           <div>
             <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">
               {onlyUs ? "US market · No Indian news yet today" : "Indian market"}

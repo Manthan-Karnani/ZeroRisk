@@ -1,8 +1,16 @@
 import { NavLink } from "react-router";
 
-// NavLink marks the current page with aria-current="page"; main.css gives that the brand tint.
-// A function (not a plain string) keeps React Router from adding its own "active" class.
-const navLinkClass = () => "nav-link";
+// Shared look for every sidebar entry (nav links and the profile button).
+const NAV_ITEM_CLASS =
+  "flex items-center justify-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors md:justify-start " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+const NAV_IDLE_CLASS = "text-ink-secondary hover:bg-surface-subtle hover:text-ink";
+// The page the user is on.
+const NAV_ACTIVE_CLASS = "bg-brand-tint text-brand";
+
+// React Router tells us which link is the current page (it also sets aria-current="page").
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `${NAV_ITEM_CLASS} ${isActive ? NAV_ACTIVE_CLASS : NAV_IDLE_CLASS}`;
 
 /** Left sidebar: icons only on small screens, icons + labels from md up. */
 export function Sidebar() {
@@ -42,7 +50,7 @@ export function Sidebar() {
 
       {/* Profile: pinned to the bottom of the sidebar. Placeholder, not functional yet. */}
       <div className="border-t border-line p-2 md:p-3">
-        <button type="button" title="Profile" className="nav-link w-full md:gap-2.5">
+        <button type="button" title="Profile" className={`${NAV_ITEM_CLASS} ${NAV_IDLE_CLASS} w-full md:gap-2.5`}>
           <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-subtle md:-ml-0.5" aria-hidden="true">
             <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="8" r="4" />

@@ -124,10 +124,10 @@ export function mountHeroChart(container: HTMLElement): () => void {
 
     const animateIn = firstRender && !reduceMotion;
     const lineStyle = animateIn
-      ? 'style="stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:chart-draw 2.2s cubic-bezier(0.4,0,0.2,1) forwards"'
+      ? 'class="[stroke-dasharray:var(--len)] [stroke-dashoffset:var(--len)] animate-chart-draw"'
       : "";
-    const lateFade = animateIn ? 'style="animation:fade-up 0.6s ease-out 1.9s both"' : "";
-    const areaFade = animateIn ? 'style="animation:fade-up 1.2s ease-out 0.6s both"' : "";
+    const lateFade = animateIn ? 'class="animate-[fade-up_0.6s_ease-out_1.9s_both]"' : "";
+    const areaFade = animateIn ? 'class="animate-[fade-up_1.2s_ease-out_0.6s_both]"' : "";
 
     container.innerHTML = `
       <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">

@@ -64,6 +64,13 @@ function validate(mode: Mode, username: string, password: string, confirm: strin
 
 const INPUT_CLASS =
   "block w-full rounded-md border border-line-strong bg-surface-subtle text-sm text-ink transition-colors placeholder:text-ink-muted focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none";
+// Login backdrop: fine dot grid with wider hairline columns, like a trading terminal canvas,
+// faded out toward the edges so it does not compete with the content.
+const BACKDROP_CLASS =
+  "[background-image:radial-gradient(circle_at_1px_1px,var(--border-subtle)_1px,transparent_0),linear-gradient(to_right,var(--border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--border-subtle)_1px,transparent_1px)] " +
+  "[background-size:24px_24px,192px_192px,192px_192px] [background-position:0_0,-1px_0,0_-1px] " +
+  "[mask-image:radial-gradient(ellipse_80%_70%_at_40%_55%,#000_30%,transparent_100%)]";
+
 const LABEL_CLASS = "mb-1.5 block font-mono text-[11px] tracking-wider text-ink-secondary uppercase";
 const SHOW_BUTTON_CLASS = "absolute inset-y-0 right-0 px-3.5 font-mono text-[11px] tracking-wider text-ink-secondary uppercase hover:text-ink";
 
@@ -152,7 +159,7 @@ export function SignInPage() {
   return (
     <div className="relative flex min-h-screen flex-col">
       {/* Backdrop */}
-      <div className="terminal-grid terminal-grid-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div className={`pointer-events-none absolute inset-0 ${BACKDROP_CLASS}`} aria-hidden="true"></div>
 
       {/* Ticker banner: India's largest listed companies (names only) */}
       <Ticker />
@@ -166,7 +173,7 @@ export function SignInPage() {
       <main className="relative z-10 grid flex-1 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] xl:grid-cols-[minmax(0,1fr)_480px]">
         {/* Left: hero + chart */}
         <section className="relative hidden flex-col lg:flex">
-          <div className="animate-fade-up px-10 pt-16 xl:px-20 xl:pt-24">
+          <div className="animate-fade-up px-10 pt-16 xl:px-20 xl:pt-24 motion-reduce:animate-none">
             <p className="mb-5 font-mono text-xs tracking-widest text-ink-muted uppercase">NSE &middot; BSE &middot; Equity</p>
             <h1 className="max-w-2xl text-6xl leading-[1.02] font-semibold tracking-tight text-ink xl:text-7xl">
               Learn the market.
@@ -197,7 +204,7 @@ export function SignInPage() {
               </h1>
             </div>
 
-            <div className="animate-fade-up rounded-xl border border-line bg-surface/90 p-7 backdrop-blur-sm sm:p-8" style={{ animationDelay: "120ms" }}>
+            <div className="animate-fade-up rounded-xl border border-line bg-surface/90 p-7 backdrop-blur-sm [animation-delay:120ms] sm:p-8 motion-reduce:animate-none">
               <div className="mb-7">
                 <h2 className="text-xl font-semibold tracking-tight text-ink">{copy.title}</h2>
                 <p className="mt-1 text-sm text-ink-secondary">{copy.subtitle}</p>
