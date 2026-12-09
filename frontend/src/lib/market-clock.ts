@@ -1,28 +1,5 @@
-/*
- * IST clock and NSE market session status, shown in the bottom status bar.
- * NSE equity session: Monday to Friday, 09:15 to 15:30 IST.
- * Exchange holidays are not taken into account yet.
- */
-
-const istParts = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Kolkata",
-  weekday: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false,
-});
-
-function nowInIst(): { weekday: string; hour: number; minute: number; time: string } {
-  const parts = Object.fromEntries(istParts.formatToParts(new Date()).map((p) => [p.type, p.value]));
-  const hour = Number(parts.hour) % 24;
-  return {
-    weekday: parts.weekday,
-    hour,
-    minute: Number(parts.minute),
-    time: `${String(hour).padStart(2, "0")}:${parts.minute}:${parts.second}`,
-  };
-}
+// take time in utc and then add 5 30 hours to adjust for ist and then calculate if market is open or not 
+const IST_OFFSET_MS = (5 * 60 + 30) * 60 * 1000;
 
 export interface MarketClock {
   /** Current IST time, "HH:MM:SS". */
@@ -32,9 +9,21 @@ export interface MarketClock {
 }
 
 export function readMarketClock(): MarketClock {
-  const ist = nowInIst();
-  const minutes = ist.hour * 60 + ist.minute;
-  const weekday = !["Sat", "Sun"].includes(ist.weekday);
-  const open = weekday && minutes >= 9 * 60 + 15 && minutes < 15 * 60 + 30;
-  return { time: ist.time, open };
+  // Move "now" forward by 5:30, then read it as UTC: that is the time in India.
+  const ist = new Date(Date.now() + IST_OFFSET_MS);
+
+  const day = ist.getUTCDay(); // 0 = Sunday, 1 = Monday ... 6 = Saturday
+  const hour = ist.getUTCHours(); // 0 to 23
+  const minute = ist.getUTCMinutes(); // 0 to 59
+  const second = ist.getUTCSeconds(); // 0 to 59
+
+  const isWeekday = day >= 1 && day <= 5; // Monday to Friday
+  const minutesSinceMidnight = hour * 60 + minute; // e.g. 14:05 -> 845
+  const open =
+    isWeekday &&
+    minutesSinceMidnight >= 9 * 60 + 15 && // from 09:15
+    minutesSinceMidnight < 15 * 60 + 30; // until 15:30
+
+  const pad = (n: number) => String(n).padStart(2, "0"); // 9 -> "09"
+  return { time: `${pad(hour)}:${pad(minute)}:${pad(second)}`, open };
 }
