@@ -1,6 +1,6 @@
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
-/** Home (dashboard). Top bar, sidebar, status bar and session check come from SignedInLayout. */
+/** Home (dashboard). Session check comes from RequireLogin; top bar, sidebar and status bar from AppFrame. */
 export function HomePage() {
   useDocumentTitle("ZeroRisk | Home");
 

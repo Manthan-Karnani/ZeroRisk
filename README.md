@@ -22,7 +22,7 @@ ZeroRisk/
 │       ├── main.tsx          Starts React and the router
 │       ├── App.tsx           Routes: / (sign in), /home, /news
 │       ├── pages/            SignInPage, HomePage, NewsPage
-│       ├── components/       Shared UI: SignedInLayout (session check, top bar, sign out),
+│       ├── components/       Shared UI: RequireLogin (session check), AppFrame (top bar, sign out),
 │       │                     Sidebar, StatusBar, ThemeToggle, Ticker, HeroChart, NewsCard
 │       ├── hooks/            useDocumentTitle, useSignedInUser
 │       ├── lib/api.ts        Calls to the backend API
