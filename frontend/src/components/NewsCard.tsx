@@ -28,15 +28,6 @@ export function NewsCard({ item }: { item: NewsItem }) {
 
           {item.description ? <p className="mt-1.5 line-clamp-2 text-sm text-ink-secondary">{item.description}</p> : null}
 
-          {item.symbols.length > 0 ? (
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {item.symbols.map((symbol, i) => (
-                <span key={`${symbol}-${i}`} className="rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-ink-secondary">
-                  {symbol}
-                </span>
-              ))}
-            </div>
-          ) : null}
         </div>
 
         {isWebUrl(item.imageUrl) && !imageBroken ? (
