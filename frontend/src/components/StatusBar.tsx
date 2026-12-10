@@ -20,7 +20,6 @@ export function StatusBar() {
       <span>
         IST <span className="text-ink-secondary">{clock.time}</span>
       </span>
-      <span>v0.1.0</span>
     </footer>
   );
 }
