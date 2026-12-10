@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 
-/** A clock the tests can move forward, so we never wait 15 real minutes. */
+/** A clock the tests can move forward, so they never wait for real time to pass. */
 public class MutableClock extends Clock {
 
     public static final Instant START = Instant.parse("2026-01-01T10:00:00Z");

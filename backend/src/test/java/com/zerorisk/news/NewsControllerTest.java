@@ -1,6 +1,5 @@
 package com.zerorisk.news;
 
-import com.zerorisk.auth.lockout.LoginAttemptRepository;
 import com.zerorisk.support.MutableClock;
 import com.zerorisk.support.TestClockConfig;
 import com.zerorisk.user.UserRepository;
@@ -31,7 +30,6 @@ class NewsControllerTest {
     @Autowired private WebApplicationContext context;
     @Autowired private NewsArticleRepository articles;
     @Autowired private UserRepository users;
-    @Autowired private LoginAttemptRepository loginAttempts;
     @Autowired private MutableClock clock;
 
     private MockMvc mvc;
@@ -40,7 +38,6 @@ class NewsControllerTest {
     void setUp() {
         articles.deleteAll();
         users.deleteAll();
-        loginAttempts.deleteAll();
         clock.reset();
         mvc = MockMvcBuilders.webAppContextSetup(context).build();
     }
