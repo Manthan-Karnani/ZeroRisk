@@ -34,7 +34,7 @@ public class AuthController {
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest request, HttpServletRequest http) {
         AuthResponse user = authService.login(request);
-        session.signIn(http, user.id());
+        session.signIn(http, user.getId());
         return user;
     }
 
