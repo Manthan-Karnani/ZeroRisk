@@ -84,20 +84,9 @@ export interface NewsItem {
   imageUrl: string | null;
   source: string | null;
   publishedAt: string;
-  /** "in" (India) or "us" (fallback when there is no Indian news). */
-  market: string;
-  symbols: string[];
 }
 
-export interface NewsResponse {
-  /** Today's date in IST, e.g. "2026-12-07". */
-  date: string;
-  /** Last successful update today, or null if none yet. */
-  updatedAt: string | null;
-  articles: NewsItem[];
-}
-
-/** Today's news from our backend (which caches Marketaux; this never calls Marketaux directly). */
-export function fetchNews(): Promise<NewsResponse> {
-  return request<NewsResponse>("GET", "/api/news");
+/** Asks our backend for news. The backend then makes one call to Marketaux. */
+export function fetchNews(): Promise<NewsItem[]> {
+  return request<NewsItem[]>("GET", "/api/news");
 }

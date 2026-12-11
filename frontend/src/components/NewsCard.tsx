@@ -18,11 +18,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
           <p className="mb-2 flex flex-wrap items-center gap-x-2 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
             <span className="text-ink-secondary">{item.source ?? "Unknown source"}</span>
             <span>·</span>
-            <span>{`${istTime.format(new Date(item.publishedAt))} IST`}</span>
-            {item.market !== "in" ? (
-              <span className="rounded border border-paper-line bg-paper-tint px-1.5 py-px text-paper">{item.market.toUpperCase()}</span>
-            ) : null}
-          </p>
+            <span>{`${istTime.format(new Date(item.publishedAt))} IST`}</span>          </p>
 
           <h2 className="text-base leading-snug font-semibold text-ink group-hover:text-brand">{item.title}</h2>
 

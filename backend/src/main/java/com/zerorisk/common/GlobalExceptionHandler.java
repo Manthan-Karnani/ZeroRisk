@@ -3,6 +3,7 @@ package com.zerorisk.common;
 import com.zerorisk.auth.InvalidCredentialsException;
 import com.zerorisk.auth.NotSignedInException;
 import com.zerorisk.auth.UsernameTakenException;
+import com.zerorisk.news.NewsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
@@ -45,6 +46,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NotSignedInException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ApiError handleNotSignedIn(NotSignedInException e) {
+        return new ApiError(e.getMessage());
+    }
+
+    /** 502 means: our backend is fine, but the service behind it (Marketaux) did not deliver. */
+    @ExceptionHandler(NewsException.class)
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    public ApiError handleNews(NewsException e) {
         return new ApiError(e.getMessage());
     }
 }

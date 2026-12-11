@@ -35,7 +35,7 @@ ZeroRisk/
 ├── backend/                  Spring Boot (Maven)
 │   └── src/main/java/com/zerorisk/
 │       ├── auth/             Register, login, session endpoints
-│       ├── news/             Hourly Marketaux news fetch, stored in MySQL, served at /api/news
+│       ├── news/             Gets news from Marketaux when asked, served at /api/news
 │       ├── user/             User table + repository
 │       ├── config/           BCrypt password hashing
 │       └── common/           Error responses
@@ -91,7 +91,7 @@ Open http://localhost:5173
 | POST   | `/api/auth/login`    | `{ "username", "password" }` | `200 { "id", "username" }` + session cookie | `400` invalid input, `401` wrong credentials |
 | GET    | `/api/auth/me`       | none                         | `200 { "id", "username" }` | `401` not signed in |
 | POST   | `/api/auth/logout`   | none                         | `204`                        | none |
-| GET    | `/api/news`          | none                         | `200 { "date", "updatedAt", "articles": [...] }` | `401` not signed in |
+| GET    | `/api/news`          | none                         | `200 [ { "title", "description", "url", "imageUrl", "source", "publishedAt" } ]` | `401` not signed in, `502` Marketaux failed |
 
 Signed-in state is a server-side HTTP session. The browser holds only an HttpOnly `JSESSIONID`
 cookie (7 days). Sessions are kept in memory, so restarting the backend signs everyone out.
@@ -104,13 +104,9 @@ Rules:
 
 ## News (Marketaux free plan)
 
-The backend, not the browser, talks to Marketaux, so the token never reaches users. The News page only
-reads our own `/api/news`, so opening it never uses a Marketaux call.
+The backend, not the browser, talks to Marketaux, so the token never reaches users.
 
-- Checks every 5 minutes, but calls Marketaux at most once an hour (failed calls count too).
-- Indian market news (`countries=in`); US news only if a call returns no Indian news.
-- Hard stop at 24 calls per IST day (free plan allows 25). Also stops for the day if Marketaux
-  reports 0 calls left or "limit reached" (HTTP 402).
-- Call count and times are stored in MySQL (`news_fetch_state`), so restarts never reset the counter.
-- At the first check after midnight IST, the previous day's news is deleted and a fresh call is made.
-- Tests never call Marketaux (`marketaux.enabled=false`, fake provider).
+- News is fetched only when the user clicks "Get news". Each click uses one call (free plan: 25 a day).
+- Nothing is stored: refreshing the page clears the news.
+- Indian market news only (`countries=in`).
+- Tests never call Marketaux (they use a fake client).
