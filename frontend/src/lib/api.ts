@@ -1,6 +1,8 @@
 export interface AuthUser {
   id: number;
   username: string;
+  /** Virtual cash in INR. */
+  balance: number;
 }
 
 export interface Credentials {

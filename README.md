@@ -87,14 +87,16 @@ Open http://localhost:5173
 
 | Method | Path                 | Body                       | Success                      | Errors |
 |--------|----------------------|----------------------------|------------------------------|--------|
-| POST   | `/api/auth/register` | `{ "username", "password" }` | `201 { "id", "username" }` | `400` invalid input, `409` username taken |
-| POST   | `/api/auth/login`    | `{ "username", "password" }` | `200 { "id", "username" }` + session cookie | `400` invalid input, `401` wrong credentials |
-| GET    | `/api/auth/me`       | none                         | `200 { "id", "username" }` | `401` not signed in |
+| POST   | `/api/auth/register` | `{ "username", "password" }` | `201 { "id", "username", "balance" }` | `400` invalid input, `409` username taken |
+| POST   | `/api/auth/login`    | `{ "username", "password" }` | `200 { "id", "username", "balance" }` + session cookie | `400` invalid input, `401` wrong credentials |
+| GET    | `/api/auth/me`       | none                         | `200 { "id", "username", "balance" }` | `401` not signed in |
 | POST   | `/api/auth/logout`   | none                         | `204`                        | none |
 | GET    | `/api/news`          | none                         | `200 [ { "title", "description", "url", "imageUrl", "source", "publishedAt" } ]` | `401` not signed in, `502` Marketaux failed |
 
 Signed-in state is a server-side HTTP session. The browser holds only an HttpOnly `JSESSIONID`
 cookie (7 days). Sessions are kept in memory, so restarting the backend signs everyone out.
+
+`balance` is virtual cash in INR. Every account starts with 1,00,000.
 
 Errors are always returned as `{ "message": "..." }`.
 

@@ -67,6 +67,19 @@ class AuthControllerTest {
     }
 
     @Test
+    void newAccountStartsWithOneLakhBalance() throws Exception {
+        registerUser("Asha", "secret123");
+
+        MockHttpSession session = (MockHttpSession) login("Asha", "secret123")
+                .andExpect(jsonPath("$.balance").value(100000.00))
+                .andReturn().getRequest().getSession(false);
+
+        mvc.perform(get("/api/auth/me").session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.balance").value(100000.00));
+    }
+
+    @Test
     void passwordIsStoredAsBcryptHash() throws Exception {
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content(body("Asha", "secret123")))

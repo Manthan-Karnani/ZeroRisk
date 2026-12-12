@@ -36,7 +36,7 @@ public class AuthService {
             // Two sign-ups with the same name at the same moment: the unique index catches it.
             throw new UsernameTakenException();
         }
-        return new AuthResponse(user.getId(), user.getUsername());
+        return AuthResponse.of(user);
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -47,7 +47,7 @@ public class AuthService {
         if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new InvalidCredentialsException();
         }
-        return new AuthResponse(user.getId(), user.getUsername());
+        return AuthResponse.of(user);
     }
 
     /** The user behind a session's user id. Fails if there is none, or the account no longer exists. */
@@ -56,7 +56,7 @@ public class AuthService {
             throw new NotSignedInException();
         }
         return users.findById(userId)
-                .map(user -> new AuthResponse(user.getId(), user.getUsername()))
+                .map(AuthResponse::of)
                 .orElseThrow(NotSignedInException::new);
     }
 }

@@ -1,10 +1,11 @@
 /*
- * Shared frame for every page behind sign-in: top bar (username, theme switch, sign out),
+ * Shared frame for every page behind sign-in: top bar (username, balance, theme switch, sign out),
  * sidebar and status bar. Only drawn by RequireLogin, once the user is known.
  * The page itself (Home, News, ...) is drawn in place of <Outlet />.
  */
 import { Outlet, useNavigate } from "react-router";
 import { logout, type AuthUser } from "../lib/api";
+import { inr } from "../lib/money-format";
 import { BrandLink } from "./BrandLink";
 import { Sidebar } from "./Sidebar";
 import { StatusBar } from "./StatusBar";
@@ -25,13 +26,18 @@ export function AppFrame({ user }: { user: AuthUser }) {
   return (
     <div className="relative flex h-dvh flex-col">
       {/* Top bar */}
-      <header className="relative z-10 flex items-center justify-between border-b border-line px-6 py-4 sm:px-10">
+      <header className="relative z-10 flex items-center justify-between border-b border-line px-4 py-4 sm:px-10">
         <BrandLink to="/home" />
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <span className="hidden font-mono text-[11px] tracking-wider text-ink-secondary uppercase sm:inline">
             <span className="text-ink-muted">Signed in as</span>
             <span className="ml-1 text-ink">{user.username}</span>
+          </span>
+
+          <span className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface px-3 font-mono text-[11px] tracking-wider whitespace-nowrap">
+            <span className="sr-only text-ink-muted uppercase sm:not-sr-only">Balance</span>
+            <span className="text-ink tabular-nums">{inr.format(user.balance)}</span>
           </span>
 
           <ThemeToggle />
@@ -44,7 +50,8 @@ export function AppFrame({ user }: { user: AuthUser }) {
             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
             </svg>
-            Sign out
+            {/* Phones show only the icon, to leave room for the balance. */}
+            <span className="sr-only sm:not-sr-only">Sign out</span>
           </button>
         </div>
       </header>
