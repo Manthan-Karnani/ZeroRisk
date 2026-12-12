@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router";
 import { RequireLogin } from "./components/RequireLogin";
 import { HomePage } from "./pages/HomePage";
+import { MarketPage } from "./pages/MarketPage";
 import { NewsPage } from "./pages/NewsPage";
 import { SignInPage } from "./pages/SignInPage";
 
@@ -13,6 +14,7 @@ export function App() {
       {/* Pages behind sign-in: RequireLogin checks the session, then draws the shared frame (AppFrame). */}
       <Route element={<RequireLogin />}>
         <Route path="/home" element={<HomePage />} />
+        <Route path="/market" element={<MarketPage />} />
         <Route path="/news" element={<NewsPage />} />
       </Route>
 
@@ -21,7 +23,7 @@ export function App() {
       <Route path="/home.html" element={<Navigate to="/home" replace />} />
       <Route path="/news.html" element={<Navigate to="/news" replace />} />
 
-      {/* Anything else (including Market, not built yet) goes to sign in, which sends signed-in users home. */}
+      {/* Anything else goes to sign in, which sends signed-in users home. */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

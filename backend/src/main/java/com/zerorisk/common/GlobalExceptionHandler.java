@@ -4,7 +4,9 @@ import com.zerorisk.auth.InvalidCredentialsException;
 import com.zerorisk.auth.NotSignedInException;
 import com.zerorisk.auth.UsernameTakenException;
 import com.zerorisk.news.NewsException;
+import com.zerorisk.stock.StockException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -54,5 +56,11 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_GATEWAY)
     public ApiError handleNews(NewsException e) {
         return new ApiError(e.getMessage());
+    }
+
+    /** 404 when the stock does not exist, 502 when Yahoo did not deliver. */
+    @ExceptionHandler(StockException.class)
+    public ResponseEntity<ApiError> handleStock(StockException e) {
+        return ResponseEntity.status(e.getStatus()).body(new ApiError(e.getMessage()));
     }
 }

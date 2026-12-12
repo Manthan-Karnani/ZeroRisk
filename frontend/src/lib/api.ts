@@ -92,3 +92,15 @@ export interface NewsItem {
 export function fetchNews(): Promise<NewsItem[]> {
   return request<NewsItem[]>("GET", "/api/news");
 }
+
+export interface StockPrice {
+  symbol: string;
+  name: string;
+  price: number;
+}
+
+/** Asks our backend for the price of one NSE stock. The backend gets it from Yahoo Finance. */
+export function fetchStock(symbol: string): Promise<StockPrice> {
+  // encodeURIComponent keeps symbols like M&M working inside a web address.
+  return request<StockPrice>("GET", `/api/stocks?symbol=${encodeURIComponent(symbol)}`);
+}
