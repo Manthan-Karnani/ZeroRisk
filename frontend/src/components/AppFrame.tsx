@@ -31,21 +31,21 @@ export function AppFrame({ user }: { user: AuthUser }) {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <span className="hidden font-mono text-[11px] tracking-wider text-ink-secondary uppercase sm:inline">
-            <span className="text-ink-muted">Signed in as</span>
+            <span className="text-bull">Signed in as</span>
             <span className="ml-1 text-ink">{user.username}</span>
           </span>
 
-          <span className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface px-3 font-mono text-[11px] tracking-wider whitespace-nowrap">
-            <span className="sr-only text-ink-muted uppercase sm:not-sr-only">Balance</span>
+          <span className="inline-flex h-9 items-center gap-2 rounded-md border border-ink bg-surface px-3 font-mono text-[11px] tracking-wider whitespace-nowrap">
+            <span className="sr-only text-bull uppercase sm:not-sr-only">Balance</span>
             <span className="text-ink tabular-nums">{inr.format(user.balance)}</span>
           </span>
 
-          <ThemeToggle />
+          <ThemeToggle colorClass="border-ink text-ink" />
 
           <button
             type="button"
             onClick={signOut}
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface px-3 font-mono text-[11px] tracking-wider text-ink-secondary uppercase transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex h-9 items-center gap-2 rounded-md border border-ink bg-surface px-3 font-mono text-[11px] tracking-wider text-ink uppercase transition-colors hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />

@@ -2,14 +2,14 @@ import { useState } from "react";
 import { getTheme, toggleTheme, type Theme } from "../lib/theme";
 
 /** Light / dark switch. The saved theme is applied in index.html before the page paints. */
-export function ThemeToggle() {
+export function ThemeToggle({ colorClass = "border-line text-ink-secondary" }: { colorClass?: string }) {
   const [theme, setTheme] = useState<Theme>(getTheme);
 
   return (
     <button
       type="button"
       onClick={() => setTheme(toggleTheme())}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-md border ${colorClass} bg-surface transition-colors hover:bg-surface-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand`}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {/* Moon: shown in light mode */}
