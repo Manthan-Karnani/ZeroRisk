@@ -19,14 +19,14 @@ export function Sidebar() {
       <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-2 md:p-3">
         <p className="mb-2 hidden px-3 pt-2 font-mono text-[10px] tracking-widest text-ink-muted uppercase md:block">Menu</p>
 
-        <NavLink to="/home" title="Dashboard" className={navLinkClass}>
+        <NavLink to="/home" title="Portfolio" className={navLinkClass}>
           <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="9" rx="1" />
             <rect x="14" y="3" width="7" height="5" rx="1" />
             <rect x="14" y="12" width="7" height="9" rx="1" />
             <rect x="3" y="16" width="7" height="5" rx="1" />
           </svg>
-          <span className="hidden md:inline">Dashboard</span>
+          <span className="hidden md:inline">Portfolio</span>
         </NavLink>
 
         <NavLink to="/market" title="Market" className={navLinkClass}>
