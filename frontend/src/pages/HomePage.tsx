@@ -44,7 +44,7 @@ export function HomePage() {
 
         <div className="overflow-x-auto rounded-md border border-line bg-surface">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-line bg-surface-subtle font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+            <thead className="border-b border-line bg-surface-subtle font-mono text-[11px] tracking-wider text-ink uppercase">
               <tr>
                 <th scope="col" className="px-5 py-3 font-medium">Stock</th>
                 <th scope="col" className="px-5 py-3 text-right font-medium">Buy price</th>
