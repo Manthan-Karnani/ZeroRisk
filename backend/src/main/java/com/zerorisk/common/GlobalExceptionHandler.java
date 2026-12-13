@@ -1,8 +1,8 @@
 package com.zerorisk.common;
 
-import com.zerorisk.auth.InvalidCredentialsException;
-import com.zerorisk.auth.NotSignedInException;
-import com.zerorisk.auth.UsernameTakenException;
+import com.zerorisk.auth.exception.InvalidCredentialsException;
+import com.zerorisk.auth.exception.NotSignedInException;
+import com.zerorisk.auth.exception.UsernameTakenException;
 import com.zerorisk.news.NewsException;
 import com.zerorisk.stock.StockException;
 import org.springframework.http.HttpStatus;

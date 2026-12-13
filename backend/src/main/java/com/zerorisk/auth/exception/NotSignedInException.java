@@ -1,4 +1,4 @@
-package com.zerorisk.auth;
+package com.zerorisk.auth.exception;
 
 public class NotSignedInException extends RuntimeException {
 
