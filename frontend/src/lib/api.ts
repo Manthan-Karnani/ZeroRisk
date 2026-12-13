@@ -104,3 +104,19 @@ export function fetchStock(symbol: string): Promise<StockPrice> {
   // encodeURIComponent keeps symbols like M&M working inside a web address.
   return request<StockPrice>("GET", `/api/stocks?symbol=${encodeURIComponent(symbol)}`);
 }
+
+/** One stock the user owns. */
+export interface PortfolioItem {
+  symbol: string;
+  name: string;
+  quantity: number;
+  /** What the user paid for one share. */
+  buyPrice: number;
+  /** What one share costs now. */
+  price: number;
+}
+
+/** Asks our backend for the stocks the signed-in user owns. The list is empty when there are none. */
+export function fetchPortfolio(): Promise<PortfolioItem[]> {
+  return request<PortfolioItem[]>("GET", "/api/portfolio");
+}
