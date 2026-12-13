@@ -15,7 +15,7 @@ export function StockCard({ stock }: { stock: StockPrice }) {
         <button
           type="button"
           aria-label={`Buy ${stock.symbol}`}
-          className="rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-ink-inverse transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="rounded-md bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/30 transition-all duration-200 hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-600/40 active:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
           Buy Stock
         </button>
