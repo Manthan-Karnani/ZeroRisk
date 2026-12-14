@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
 
-// Shared look for every sidebar entry (nav links and the profile button).
+// Shared look for every sidebar link.
 const NAV_ITEM_CLASS =
   "flex items-center justify-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors md:justify-start " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -46,19 +46,6 @@ export function Sidebar() {
           <span className="hidden md:inline">News</span>
         </NavLink>
       </nav>
-
-      {/* Profile: pinned to the bottom of the sidebar. Placeholder, not functional yet. */}
-      <div className="border-t border-line p-2 md:p-3">
-        <button type="button" title="Profile" className={`${NAV_ITEM_CLASS} ${NAV_IDLE_CLASS} w-full md:gap-2.5`}>
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface-subtle md:-ml-0.5" aria-hidden="true">
-            <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21a8 8 0 0 1 16 0" />
-            </svg>
-          </span>
-          <span className="hidden md:inline">Profile</span>
-        </button>
-      </div>
     </aside>
   );
 }
