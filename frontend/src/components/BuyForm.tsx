@@ -2,32 +2,36 @@ import { useState, type FormEvent } from "react";
 import { useSignedInUser } from "../hooks/useSignedInUser";
 import { buyStock, type StockPrice } from "../lib/api";
 import { inr } from "../lib/money-format";
+import { OrderPopup, type OrderStatus } from "./OrderPopup";
 
 /** Opens under a stock: choose how many shares, see the total, confirm. */
 export function BuyForm({ stock }: { stock: StockPrice }) {
   const { user, setBalance } = useSignedInUser();
   const [quantity, setQuantity] = useState("1"); // what the user types
-  const [loading, setLoading] = useState(false); // true while we wait for the reply
-  const [success, setSuccess] = useState(""); // "" = nothing bought yet
-  const [error, setError] = useState(""); // "" = no error
+  const [status, setStatus] = useState<OrderStatus>("idle"); // what the popup shows
+  const [message, setMessage] = useState(""); // the line under the popup's title
 
   // Runs when the user clicks Confirm or presses Enter.
   async function confirm(event: FormEvent) {
     event.preventDefault(); // stop the browser from reloading the page
-    setLoading(true);
-    setSuccess("");
-    setError("");
+    setStatus("processing");
+    setMessage(`Buying ${Number(quantity)} ${stock.symbol}`);
+
+    // Starts now and finishes after 2 seconds, so the loading window is always visible for at least that long.
+    const twoSeconds = new Promise((done) => setTimeout(done, 2000));
 
     try {
       // The backend checks the balance and decides the final price.
       const purchase = await buyStock(stock.symbol, Number(quantity));
+      await twoSeconds;
       setBalance(purchase.cashLeft);
-      setSuccess(`Bought ${purchase.quantity} ${purchase.symbol} at ${inr.format(purchase.pricePerShare)} each.`);
+      setMessage(`Bought ${purchase.quantity} ${purchase.symbol} at ${inr.format(purchase.pricePerShare)} each.`);
+      setStatus("placed");
     } catch (err) {
-      setError((err as Error).message); // for example "Insufficient balance."
+      await twoSeconds;
+      setMessage((err as Error).message); // for example "Insufficient balance."
+      setStatus("failed");
     }
-
-    setLoading(false);
   }
 
   return (
@@ -58,16 +62,14 @@ export function BuyForm({ stock }: { stock: StockPrice }) {
         {/* Disabled while buying, so a double click does not buy twice. */}
         <button
           type="submit"
-          disabled={loading}
+          disabled={status === "processing"}
           className="rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-ink-inverse transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Buying..." : "Confirm"}
+          Confirm
         </button>
       </div>
 
-      <p role="status" className={`mt-3 text-sm ${error ? "text-bear" : "text-bull"}`}>
-        {error || success}
-      </p>
+      <OrderPopup status={status} message={message} onClose={() => setStatus("idle")} />
     </form>
   );
 }
