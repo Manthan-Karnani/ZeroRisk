@@ -21,8 +21,8 @@ export function BuyForm({ stock }: { stock: StockPrice }) {
     try {
       // The backend checks the balance and decides the final price.
       const purchase = await buyStock(stock.symbol, Number(quantity));
-      setBalance(purchase.balance);
-      setSuccess(`Bought ${purchase.quantity} ${purchase.symbol} at ${inr.format(purchase.price)} each.`);
+      setBalance(purchase.cashLeft);
+      setSuccess(`Bought ${purchase.quantity} ${purchase.symbol} at ${inr.format(purchase.pricePerShare)} each.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not buy the stock.");
     }

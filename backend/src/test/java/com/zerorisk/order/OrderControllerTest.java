@@ -94,8 +94,8 @@ class OrderControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.symbol").value("TCS"))
                 .andExpect(jsonPath("$.quantity").value(10))
-                .andExpect(jsonPath("$.price").value(3000.00))
-                .andExpect(jsonPath("$.balance").value(70000.00));
+                .andExpect(jsonPath("$.pricePerShare").value(3000.00))
+                .andExpect(jsonPath("$.cashLeft").value(70000.00));
 
         assertThat(asha().getBalance()).isEqualByComparingTo("70000");
         Holding holding = holdings.findByUserIdAndSymbol(asha().getId(), "TCS").orElseThrow();
@@ -135,7 +135,7 @@ class OrderControllerTest {
 
         buy(session, "{\"symbol\":\"TCS\",\"quantity\":2}")
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.balance").value(0.00));
+                .andExpect(jsonPath("$.cashLeft").value(0.00));
     }
 
     @Test
