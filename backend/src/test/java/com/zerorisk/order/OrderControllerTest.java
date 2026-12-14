@@ -103,6 +103,7 @@ class OrderControllerTest {
         assertThat(holding.getBuyPrice()).isEqualByComparingTo("3000");
         StockOrder order = orders.findAll().getFirst();
         assertThat(order.getUserId()).isEqualTo(asha().getId());
+        assertThat(order.getType()).isEqualTo(OrderType.BUY);
         assertThat(order.getSymbol()).isEqualTo("TCS");
         assertThat(order.getQuantity()).isEqualTo(10);
         assertThat(order.getPrice()).isEqualByComparingTo("3000");

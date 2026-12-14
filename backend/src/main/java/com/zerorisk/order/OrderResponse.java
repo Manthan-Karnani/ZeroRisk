@@ -2,14 +2,14 @@ package com.zerorisk.order;
 
 import java.math.BigDecimal;
 
-/** What we send back after a purchase: what was bought, the price of one share, and the cash left. */
-public class BuyResponse {
+/** What we send back after buying or selling: the stock, how many shares, the price of one share, and the cash the user has now. */
+public class OrderResponse {
     private final String symbol;
     private final int quantity;
     private final BigDecimal pricePerShare;
     private final BigDecimal cashLeft;
 
-    public BuyResponse(String symbol, int quantity, BigDecimal pricePerShare, BigDecimal cashLeft) {
+    public OrderResponse(String symbol, int quantity, BigDecimal pricePerShare, BigDecimal cashLeft) {
         this.symbol = symbol;
         this.quantity = quantity;
         this.pricePerShare = pricePerShare;

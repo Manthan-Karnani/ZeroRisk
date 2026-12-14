@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** The Buy button on the Market page calls this. */
+/** The Buy button (Market page) and the Sell button (Portfolio page) call this. */
 @RestController
 public class OrderController {
 
@@ -32,7 +32,7 @@ public class OrderController {
 
     @PostMapping("/api/orders/buy")
     @ResponseStatus(HttpStatus.CREATED)
-    public BuyResponse buy(@Valid @RequestBody BuyRequest body, HttpServletRequest request) {
+    public OrderResponse buy(@Valid @RequestBody OrderRequest body, HttpServletRequest request) {
         // 1. Who is buying? It comes from the session, so nobody can buy with another user's money.
         Long userId = authService.currentUser(session.userId(request)).getId();
 
@@ -42,5 +42,17 @@ public class OrderController {
 
         // 3. Buy.
         return orderService.buy(userId, symbol, body.quantity(), price);
+    }
+
+    @PostMapping("/api/orders/sell")
+    @ResponseStatus(HttpStatus.CREATED)
+    public OrderResponse sell(@Valid @RequestBody OrderRequest body, HttpServletRequest request) {
+        // Same steps as buy: who is selling, what is the price now, sell.
+        Long userId = authService.currentUser(session.userId(request)).getId();
+
+        String symbol = body.symbol().trim().toUpperCase();
+        BigDecimal price = yahoo.fetchPrice(symbol).price().setScale(2, RoundingMode.HALF_UP);
+
+        return orderService.sell(userId, symbol, body.quantity(), price);
     }
 }

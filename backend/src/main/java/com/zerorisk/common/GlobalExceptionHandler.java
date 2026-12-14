@@ -5,6 +5,7 @@ import com.zerorisk.auth.exception.NotSignedInException;
 import com.zerorisk.auth.exception.UsernameTakenException;
 import com.zerorisk.news.NewsException;
 import com.zerorisk.order.InsufficientBalanceException;
+import com.zerorisk.order.NotEnoughSharesException;
 import com.zerorisk.stock.StockException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -55,6 +56,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InsufficientBalanceException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ApiError handleInsufficientBalance(InsufficientBalanceException e) {
+        return new ApiError(e.getMessage());
+    }
+
+    @ExceptionHandler(NotEnoughSharesException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiError handleNotEnoughShares(NotEnoughSharesException e) {
         return new ApiError(e.getMessage());
     }
 

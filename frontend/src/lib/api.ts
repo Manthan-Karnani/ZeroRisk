@@ -105,19 +105,24 @@ export function fetchStock(symbol: string): Promise<StockPrice> {
   return request<StockPrice>("GET", `/api/stocks?symbol=${encodeURIComponent(symbol)}`);
 }
 
-/** Reply after buying a stock. The names must match BuyResponse.java in the backend. */
-export interface Purchase {
+/** Reply after buying or selling a stock. The names must match OrderResponse.java in the backend. */
+export interface OrderResponse {
   symbol: string;
   quantity: number;
-  /** What one share really cost. */
+  /** The real price of one share. */
   pricePerShare: number;
-  /** Cash left after the purchase. */
+  /** Cash the user has now. */
   cashLeft: number;
 }
 
 /** Buys a stock. We do not send a price: the backend looks it up itself, so it cannot be faked. */
-export function buyStock(symbol: string, quantity: number): Promise<Purchase> {
-  return request<Purchase>("POST", "/api/orders/buy", { symbol, quantity });
+export function buyStock(symbol: string, quantity: number): Promise<OrderResponse> {
+  return request<OrderResponse>("POST", "/api/orders/buy", { symbol, quantity });
+}
+
+/** Sells a stock the user owns. The backend looks up the price, same as for buying. */
+export function sellStock(symbol: string, quantity: number): Promise<OrderResponse> {
+  return request<OrderResponse>("POST", "/api/orders/sell", { symbol, quantity });
 }
 
 /** One stock the user owns. */

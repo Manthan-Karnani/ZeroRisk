@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { SellForm } from "../components/SellForm";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useSignedInUser } from "../hooks/useSignedInUser";
 import { fetchPortfolio, type PortfolioItem } from "../lib/api";
@@ -19,14 +20,27 @@ export function HomePage() {
   const [stocks, setStocks] = useState<PortfolioItem[]>([]); // the stocks the user owns
   const [loading, setLoading] = useState(true); // true while we wait for the reply
   const [error, setError] = useState(""); // "" = no error
+  const [selling, setSelling] = useState(""); // symbol of the stock whose sell form is open ("" = none)
+  const [message, setMessage] = useState(""); // shown after a sale ("" = none)
 
-  // Runs once when the page opens: ask the backend which stocks the user owns.
-  useEffect(() => {
+  // Asks the backend which stocks the user owns.
+  function loadPortfolio() {
+    setError("");
     fetchPortfolio()
       .then((list) => setStocks(list))
       .catch((err) => setError(err instanceof Error ? err.message : "Could not load your portfolio."))
       .finally(() => setLoading(false));
-  }, []);
+  }
+
+  // Runs once when the page opens.
+  useEffect(loadPortfolio, []);
+
+  // Runs after a sale: close the form, show the message and load the new quantities.
+  function afterSale(text: string) {
+    setSelling("");
+    setMessage(text);
+    loadPortfolio();
+  }
 
   // Add up price x quantity of every stock.
   let totalValue = 0;
@@ -49,6 +63,8 @@ export function HomePage() {
             <p className="font-mono text-2xl text-ink tabular-nums">{loading || error ? "--" : inr.format(totalValue)}</p>
           </div>
         </div>
+
+        {message && <p role="status" className="mb-4 text-sm text-bull">{message}</p>}
 
         {/* Only one of these four is shown at a time. */}
         {loading && <p className="text-sm text-ink-secondary">Loading...</p>}
@@ -75,29 +91,42 @@ export function HomePage() {
               <tbody className="divide-y divide-line">
                 {stocks.map((stock) => {
                   const profitLoss = (stock.price - stock.buyPrice) * stock.quantity;
+                  const isSelling = selling === stock.symbol;
                   return (
-                    <tr key={stock.symbol}>
-                      <td className="px-5 py-4">
-                        <p className="font-semibold text-ink">{stock.symbol}</p>
-                        <p className="text-ink-secondary">{stock.name}</p>
-                      </td>
-                      <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{inr.format(stock.buyPrice)}</td>
-                      <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{inr.format(stock.price)}</td>
-                      <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{stock.quantity}</td>
-                      <td className={`px-5 py-4 text-right font-mono whitespace-nowrap tabular-nums ${profitLossColor(profitLoss)}`}>
-                        {inrSigned.format(profitLoss)}
-                      </td>
-                      <td className="px-5 py-4 text-right">
-                        {/* Placeholder, not functional yet. */}
-                        <button
-                          type="button"
-                          aria-label={`Sell ${stock.symbol}`}
-                          className="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-                        >
-                          Sell Stock
-                        </button>
-                      </td>
-                    </tr>
+                    <Fragment key={stock.symbol}>
+                      <tr>
+                        <td className="px-5 py-4">
+                          <p className="font-semibold text-ink">{stock.symbol}</p>
+                          <p className="text-ink-secondary">{stock.name}</p>
+                        </td>
+                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{inr.format(stock.buyPrice)}</td>
+                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{inr.format(stock.price)}</td>
+                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{stock.quantity}</td>
+                        <td className={`px-5 py-4 text-right font-mono whitespace-nowrap tabular-nums ${profitLossColor(profitLoss)}`}>
+                          {inrSigned.format(profitLoss)}
+                        </td>
+                        <td className="px-5 py-4 text-right">
+                          <button
+                            type="button"
+                            onClick={() => setSelling(isSelling ? "" : stock.symbol)}
+                            aria-expanded={isSelling}
+                            aria-label={`Sell ${stock.symbol}`}
+                            className="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                          >
+                            Sell Stock
+                          </button>
+                        </td>
+                      </tr>
+
+                      {/* The sell form gets its own row, as wide as the whole table (6 columns). */}
+                      {isSelling && (
+                        <tr>
+                          <td colSpan={6} className="px-5 py-4">
+                            <SellForm stock={stock} onSold={afterSale} />
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
                   );
                 })}
               </tbody>

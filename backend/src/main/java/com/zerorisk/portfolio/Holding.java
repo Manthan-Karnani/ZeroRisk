@@ -53,6 +53,11 @@ public class Holding {
         this.buyPrice = oldCost.add(newCost).divide(BigDecimal.valueOf(quantity), 2, RoundingMode.HALF_UP);
     }
 
+    /** Takes away sold shares. The buy price of the shares that are left stays the same. */
+    public void removeShares(int soldQuantity) {
+        this.quantity -= soldQuantity;
+    }
+
     public String getSymbol() {
         return symbol;
     }

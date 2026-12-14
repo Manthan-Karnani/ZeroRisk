@@ -24,7 +24,7 @@ export function BuyForm({ stock }: { stock: StockPrice }) {
       setBalance(purchase.cashLeft);
       setSuccess(`Bought ${purchase.quantity} ${purchase.symbol} at ${inr.format(purchase.pricePerShare)} each.`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not buy the stock.");
+      setError((err as Error).message); // for example "Insufficient balance."
     }
 
     setLoading(false);
