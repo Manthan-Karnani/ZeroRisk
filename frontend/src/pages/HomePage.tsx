@@ -69,6 +69,7 @@ export function HomePage() {
                   <th scope="col" className="px-5 py-3 text-right font-medium">Current price</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">Quantity</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">P/L</th>
+                  <th scope="col" className="px-5 py-3"><span className="sr-only">Sell</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -85,6 +86,16 @@ export function HomePage() {
                       <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{stock.quantity}</td>
                       <td className={`px-5 py-4 text-right font-mono whitespace-nowrap tabular-nums ${profitLossColor(profitLoss)}`}>
                         {inrSigned.format(profitLoss)}
+                      </td>
+                      <td className="px-5 py-4 text-right">
+                        {/* Placeholder, not functional yet. */}
+                        <button
+                          type="button"
+                          aria-label={`Sell ${stock.symbol}`}
+                          className="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                        >
+                          Sell Stock
+                        </button>
                       </td>
                     </tr>
                   );
