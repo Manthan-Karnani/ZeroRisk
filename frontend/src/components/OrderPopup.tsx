@@ -3,22 +3,24 @@ export type OrderStatus = "idle" | "processing" | "placed" | "failed";
 
 interface Props {
   status: OrderStatus;
+  /** Title when the order went through. Different for buying and selling. */
+  successTitle: string;
   /** One line under the title, for example "Bought 3 TCS at ₹2,614.50 each." */
   message: string;
   onClose: () => void;
 }
 
-const TITLES = { processing: "Processing request", placed: "Order placed", failed: "Order failed" };
-
 /** Window over the page: a loading bar while the order is processed, then the result. */
-export function OrderPopup({ status, message, onClose }: Props) {
+export function OrderPopup({ status, successTitle, message, onClose }: Props) {
   if (status === "idle") return null;
+
+  const titles = { processing: "Processing request", placed: successTitle, failed: "Order failed" };
 
   return (
     <dialog
       // showModal() puts the window above the page and blocks clicks on everything behind it.
       ref={(dialog) => dialog?.showModal()}
-      aria-label={TITLES[status]}
+      aria-label={titles[status]}
       // The Escape key closes the window, but not while the order is being processed.
       onCancel={(event) => status === "processing" && event.preventDefault()}
       onClose={() => status !== "processing" && onClose()}
@@ -33,8 +35,8 @@ export function OrderPopup({ status, message, onClose }: Props) {
         </div>
 
         <div role="status">
-          <h2 className="mt-5 text-lg font-semibold text-ink">{TITLES[status]}</h2>
-          <p className="mt-1 text-sm text-ink-secondary">{message}</p>
+          <h2 className="mt-5 text-lg font-semibold text-ink">{titles[status]}</h2>
+          <p className="mt-1 text-sm text-balance text-ink-secondary">{message}</p>
         </div>
 
         {status === "processing" ? (

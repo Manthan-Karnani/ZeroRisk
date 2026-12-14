@@ -69,7 +69,7 @@ export function BuyForm({ stock }: { stock: StockPrice }) {
         </button>
       </div>
 
-      <OrderPopup status={status} message={message} onClose={() => setStatus("idle")} />
+      <OrderPopup status={status} successTitle="Order placed" message={message} onClose={() => setStatus("idle")} />
     </form>
   );
 }

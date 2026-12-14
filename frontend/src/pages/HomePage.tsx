@@ -21,7 +21,6 @@ export function HomePage() {
   const [loading, setLoading] = useState(true); // true while we wait for the reply
   const [error, setError] = useState(""); // "" = no error
   const [selling, setSelling] = useState(""); // symbol of the stock whose sell form is open ("" = none)
-  const [message, setMessage] = useState(""); // shown after a sale ("" = none)
 
   // Asks the backend which stocks the user owns.
   function loadPortfolio() {
@@ -35,10 +34,9 @@ export function HomePage() {
   // Runs once when the page opens.
   useEffect(loadPortfolio, []);
 
-  // Runs after a sale: close the form, show the message and load the new quantities.
-  function afterSale(text: string) {
+  // Runs after a sale: close the form and load the new quantities.
+  function afterSale() {
     setSelling("");
-    setMessage(text);
     loadPortfolio();
   }
 
@@ -64,8 +62,6 @@ export function HomePage() {
           </div>
         </div>
 
-        {message && <p role="status" className="mb-4 text-sm text-bull">{message}</p>}
-
         {/* Only one of these four is shown at a time. */}
         {loading && <p className="text-sm text-ink-secondary">Loading...</p>}
 
@@ -85,7 +81,7 @@ export function HomePage() {
                   <th scope="col" className="px-5 py-3 text-right font-medium">Current price</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">Quantity</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">P/L</th>
-                  <th scope="col" className="px-5 py-3"><span className="sr-only">Sell</span></th>
+                  <th scope="col" aria-label="Sell" className="px-5 py-3"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

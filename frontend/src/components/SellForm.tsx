@@ -2,36 +2,48 @@ import { useState, type FormEvent } from "react";
 import { useSignedInUser } from "../hooks/useSignedInUser";
 import { sellStock, type PortfolioItem } from "../lib/api";
 import { inr } from "../lib/money-format";
+import { OrderPopup, type OrderStatus } from "./OrderPopup";
 
 interface Props {
   stock: PortfolioItem;
-  /** Called after a sale, with a message to show. */
-  onSold: (message: string) => void;
+  /** Called after a sale, when the user closes the popup. */
+  onSold: () => void;
 }
 
 /** Opens under a stock in the portfolio: choose how many shares, see the total, confirm. */
 export function SellForm({ stock, onSold }: Props) {
   const { setBalance } = useSignedInUser();
   const [quantity, setQuantity] = useState("1"); // what the user types
-  const [loading, setLoading] = useState(false); // true while we wait for the reply
-  const [error, setError] = useState(""); // "" = no error
+  const [status, setStatus] = useState<OrderStatus>("idle"); // what the popup shows
+  const [message, setMessage] = useState(""); // the line under the popup's title
 
-  // Runs when the user clicks Confirm or presses Enter.
+  // Runs when the user clicks Confirm or presses Enter. Same steps as in BuyForm.
   async function confirm(event: FormEvent) {
     event.preventDefault(); // stop the browser from reloading the page
-    setLoading(true);
-    setError("");
+    setStatus("processing");
+    setMessage(`Selling ${Number(quantity)} ${stock.symbol}`);
+
+    // Starts now and finishes after 2 seconds, so the loading window is always visible for at least that long.
+    const twoSeconds = new Promise((done) => setTimeout(done, 2000));
 
     try {
       // The backend checks the shares and decides the final price.
       const sale = await sellStock(stock.symbol, Number(quantity));
+      await twoSeconds;
       setBalance(sale.cashLeft);
-      onSold(`Sold ${sale.quantity} ${sale.symbol} at ${inr.format(sale.pricePerShare)} each.`);
+      setMessage(`You successfully sold ${sale.quantity} ${sale.symbol} at ${inr.format(sale.pricePerShare)} each.`);
+      setStatus("placed");
     } catch (err) {
-      setError((err as Error).message); // for example "Not enough shares."
+      await twoSeconds;
+      setMessage((err as Error).message); // for example "Not enough shares."
+      setStatus("failed");
     }
+  }
 
-    setLoading(false);
+  // Runs when the user closes the popup.
+  function closePopup() {
+    setStatus("idle");
+    if (status === "placed") onSold(); // sold: the page closes this form and reloads the table
   }
 
   return (
@@ -62,16 +74,14 @@ export function SellForm({ stock, onSold }: Props) {
         {/* Disabled while selling, so a double click does not sell twice. */}
         <button
           type="submit"
-          disabled={loading}
+          disabled={status === "processing"}
           className="rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-ink-inverse transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Selling..." : "Confirm"}
+          Confirm
         </button>
       </div>
 
-      <p role="status" className="mt-3 text-sm text-bear">
-        {error}
-      </p>
+      <OrderPopup status={status} successTitle="Congratulations!" message={message} onClose={closePopup} />
     </form>
   );
 }
