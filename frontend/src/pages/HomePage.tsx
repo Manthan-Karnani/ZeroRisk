@@ -15,7 +15,7 @@ function profitLossColor(amount: number): string {
 export function HomePage() {
   useDocumentTitle("ZeroRisk | Portfolio");
 
-  const user = useSignedInUser();
+  const { user } = useSignedInUser();
   const [stocks, setStocks] = useState<PortfolioItem[]>([]); // the stocks the user owns
   const [loading, setLoading] = useState(true); // true while we wait for the reply
   const [error, setError] = useState(""); // "" = no error
@@ -41,7 +41,7 @@ export function HomePage() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
           <div className="min-w-0">
             <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Portfolio</p>
-            <h1 className="text-3xl font-semibold tracking-tight break-words text-ink">{user?.username}</h1>
+            <h1 className="text-3xl font-semibold tracking-tight break-words text-ink">{user.username}</h1>
           </div>
 
           <div className="sm:text-right">

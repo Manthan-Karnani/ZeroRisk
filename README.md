@@ -37,6 +37,7 @@ ZeroRisk/
 │       ├── auth/             Register, login, session endpoints
 │       ├── news/             Gets news from Marketaux when asked, served at /api/news
 │       ├── portfolio/        Stocks each user owns, served at /api/portfolio
+│       ├── order/            Buying a stock, served at /api/orders/buy
 │       ├── user/             User table + repository
 │       ├── config/           BCrypt password hashing
 │       └── common/           Error responses
@@ -94,6 +95,7 @@ Open http://localhost:5173
 | POST   | `/api/auth/logout`   | none                         | `204`                        | none |
 | GET    | `/api/news`          | none                         | `200 [ { "title", "description", "url", "imageUrl", "source", "publishedAt" } ]` | `401` not signed in, `502` Marketaux failed |
 | GET    | `/api/portfolio`     | none                         | `200 [ { "symbol", "name", "quantity", "buyPrice", "price" } ]` (empty list when the user owns nothing) | `401` not signed in, `502` Yahoo failed |
+| POST   | `/api/orders/buy`    | `{ "symbol", "quantity" }` | `201 { "symbol", "quantity", "price", "balance" }` | `400` invalid input, `401` not signed in, `404` unknown stock, `409` insufficient balance, `502` Yahoo failed |
 
 Signed-in state is a server-side HTTP session. The browser holds only an HttpOnly `JSESSIONID`
 cookie (7 days). Sessions are kept in memory, so restarting the backend signs everyone out.

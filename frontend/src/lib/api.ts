@@ -105,6 +105,20 @@ export function fetchStock(symbol: string): Promise<StockPrice> {
   return request<StockPrice>("GET", `/api/stocks?symbol=${encodeURIComponent(symbol)}`);
 }
 
+export interface Purchase {
+  symbol: string;
+  quantity: number;
+  /** What one share really cost. */
+  price: number;
+  /** Cash left after the purchase. */
+  balance: number;
+}
+
+/** Buys a stock. We do not send a price: the backend looks it up itself, so it cannot be faked. */
+export function buyStock(symbol: string, quantity: number): Promise<Purchase> {
+  return request<Purchase>("POST", "/api/orders/buy", { symbol, quantity });
+}
+
 /** One stock the user owns. */
 export interface PortfolioItem {
   symbol: string;

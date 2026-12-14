@@ -4,6 +4,7 @@ import com.zerorisk.auth.exception.InvalidCredentialsException;
 import com.zerorisk.auth.exception.NotSignedInException;
 import com.zerorisk.auth.exception.UsernameTakenException;
 import com.zerorisk.news.NewsException;
+import com.zerorisk.order.InsufficientBalanceException;
 import com.zerorisk.stock.StockException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,6 +49,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NotSignedInException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ApiError handleNotSignedIn(NotSignedInException e) {
+        return new ApiError(e.getMessage());
+    }
+
+    @ExceptionHandler(InsufficientBalanceException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiError handleInsufficientBalance(InsufficientBalanceException e) {
         return new ApiError(e.getMessage());
     }
 

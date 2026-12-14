@@ -73,6 +73,10 @@ public class User {
         return balance;
     }
 
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }

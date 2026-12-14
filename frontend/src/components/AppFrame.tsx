@@ -4,14 +4,15 @@
  * The page itself (Home, News, ...) is drawn in place of <Outlet />.
  */
 import { Outlet, useNavigate } from "react-router";
-import { logout, type AuthUser } from "../lib/api";
+import type { SignedIn } from "../hooks/useSignedInUser";
+import { logout } from "../lib/api";
 import { inr } from "../lib/money-format";
 import { BrandLink } from "./BrandLink";
 import { Sidebar } from "./Sidebar";
 import { StatusBar } from "./StatusBar";
 import { ThemeToggle } from "./ThemeToggle";
 
-export function AppFrame({ user }: { user: AuthUser }) {
+export function AppFrame({ user, setBalance }: SignedIn) {
   const navigate = useNavigate();
 
   async function signOut() {
@@ -59,7 +60,7 @@ export function AppFrame({ user }: { user: AuthUser }) {
       <div className="relative z-10 flex min-h-0 flex-1">
         <Sidebar />
         {/* The current page (Home, News, ...). It reads the user with useSignedInUser(). */}
-        <Outlet context={user} />
+        <Outlet context={{ user, setBalance } satisfies SignedIn} />
       </div>
 
       <StatusBar />

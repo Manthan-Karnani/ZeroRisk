@@ -28,5 +28,5 @@ export function RequireLogin() {
   if (error) return <p className="mx-auto mt-24 max-w-md text-sm text-bear">{error}</p>;
   if (!user) return <p className="mt-24 text-center text-sm text-ink-muted">Loading...</p>;
 
-  return <AppFrame user={user} />;
+  return <AppFrame user={user} setBalance={(balance) => setUser({ ...user, balance })} />;
 }

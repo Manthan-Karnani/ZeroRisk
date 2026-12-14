@@ -9,6 +9,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /** One row of the "holdings" table: a stock that a user owns. A user has at most one row per stock. */
 @Entity
@@ -29,7 +30,7 @@ public class Holding {
     @Column(nullable = false)
     private int quantity;
 
-    /** Price the user paid for one share, in INR. */
+    /** Price the user paid for one share, in INR. The average when the stock was bought more than once. */
     @Column(name = "buy_price", nullable = false, precision = 15, scale = 2)
     private BigDecimal buyPrice;
 
@@ -42,6 +43,14 @@ public class Holding {
         this.symbol = symbol;
         this.quantity = quantity;
         this.buyPrice = buyPrice;
+    }
+
+    /** Adds newly bought shares. Example: 10 shares at 3000, then 10 more at 3200, gives 20 shares at 3100. */
+    public void addShares(int newQuantity, BigDecimal newPrice) {
+        BigDecimal oldCost = buyPrice.multiply(BigDecimal.valueOf(quantity));
+        BigDecimal newCost = newPrice.multiply(BigDecimal.valueOf(newQuantity));
+        this.quantity += newQuantity;
+        this.buyPrice = oldCost.add(newCost).divide(BigDecimal.valueOf(quantity), 2, RoundingMode.HALF_UP);
     }
 
     public String getSymbol() {
