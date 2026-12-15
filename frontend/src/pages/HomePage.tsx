@@ -53,94 +53,100 @@ export function HomePage() {
   return (
     <main id="home-main" className="min-w-0 flex-1 overflow-y-auto px-4 py-8 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-4xl">
-        
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
-          <div className="min-w-0">
-            <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Portfolio</p>
-            <h1 className="text-3xl font-semibold tracking-tight break-words text-ink">{user.username}</h1>
+        {/* Page heading */}
+        <div className="mb-6">
+          <p className="mb-1 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Portfolio</p>
+          <h1 className="text-3xl font-semibold tracking-tight break-words text-ink">{user.username}</h1>
+        </div>
+
+        {/* Two summary cards side by side (stacked on phones) */}
+        <div className="mb-10 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-line bg-surface p-5">
+            <p className="font-mono text-[11px] tracking-widest text-ink-muted uppercase">Total holdings value</p>
+            <p className="mt-3 font-mono text-2xl font-semibold text-ink tabular-nums">{loading || error ? "--" : zr(totalValue)}</p>
           </div>
 
-          <div className="flex flex-wrap gap-8">
-            <div className="sm:text-right">
-              <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Total holdings value</p>
-              <p className="font-mono text-2xl text-ink tabular-nums">{loading || error ? "--" : zr(totalValue)}</p>
-            </div>
-
-            <div className="sm:text-right">
-              <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Net P/L</p>
-              <p className={`font-mono text-2xl tabular-nums ${profitLossColor(netProfitLoss)}`}>
-                {loading || error ? "--" : `${zrSigned(netProfitLoss)} (${netPercent > 0 ? "+" : ""}${netPercent.toFixed(2)}%)`}
-              </p>
-            </div>
+          <div className="rounded-xl border border-line bg-surface p-5">
+            <p className="font-mono text-[11px] tracking-widest text-ink-muted uppercase">Net P/L</p>
+            <p className={`mt-3 font-mono text-2xl font-semibold tabular-nums ${profitLossColor(netProfitLoss)}`}>
+              {loading || error ? "--" : `${zrSigned(netProfitLoss)} (${netPercent > 0 ? "+" : ""}${netPercent.toFixed(2)}%)`}
+            </p>
           </div>
         </div>
 
         {/* Only one of these four is shown at a time. */}
         {loading && <p className="text-sm text-ink-secondary">Loading...</p>}
 
-        {error && <p className="text-sm text-bear">{error}</p>}
+        {error && <p className="rounded-lg border border-bear/30 bg-bear-tint px-4 py-3 text-sm text-bear">{error}</p>}
 
         {!loading && !error && stocks.length === 0 && (
-          <p className="py-16 text-center text-xl font-semibold text-ink">START YOUR INVESTING JOURNEY NOW WITH ZeroRisk</p>
+          <p className="rounded-xl border border-dashed border-line-strong px-6 py-16 text-center text-xl font-semibold tracking-tight text-ink">
+            START YOUR INVESTING JOURNEY NOW WITH ZeroRisk
+          </p>
         )}
 
         {stocks.length > 0 && (
-          <div className="overflow-x-auto rounded-md border border-line bg-surface">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-line bg-surface-subtle font-mono text-[11px] tracking-wider text-ink uppercase">
-                <tr>
-                  <th scope="col" className="px-5 py-3 font-medium">Stock</th>
-                  <th scope="col" className="px-5 py-3 text-right font-medium">Buy price</th>
-                  <th scope="col" className="px-5 py-3 text-right font-medium">Current price</th>
-                  <th scope="col" className="px-5 py-3 text-right font-medium">Quantity</th>
-                  <th scope="col" className="px-5 py-3 text-right font-medium">P/L</th>
-                  <th scope="col" aria-label="Sell" className="px-5 py-3"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {stocks.map((stock) => {
-                  const profitLoss = (stock.price - stock.buyPrice) * stock.quantity;
-                  const isSelling = selling === stock.symbol;
-                  return (
-                    <Fragment key={stock.symbol}>
-                      <tr>
-                        <td className="px-5 py-4">
-                          <p className="font-semibold text-ink">{stock.symbol}</p>
-                          <p className="text-ink-secondary">{stock.name}</p>
-                        </td>
-                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{zr(stock.buyPrice)}</td>
-                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{zr(stock.price)}</td>
-                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{stock.quantity}</td>
-                        <td className={`px-5 py-4 text-right font-mono whitespace-nowrap tabular-nums ${profitLossColor(profitLoss)}`}>
-                          {zrSigned(profitLoss)}
-                        </td>
-                        <td className="px-5 py-4 text-right">
-                          <button
-                            type="button"
-                            onClick={() => setSelling(isSelling ? "" : stock.symbol)}
-                            aria-expanded={isSelling}
-                            aria-label={`Sell ${stock.symbol}`}
-                            className="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-                          >
-                            Sell Stock
-                          </button>
-                        </td>
-                      </tr>
+          <>
+            <p className="mb-3 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Holdings</p>
 
-                      {/* The sell form gets its own row, as wide as the whole table (6 columns). */}
-                      {isSelling && (
-                        <tr>
-                          <td colSpan={6} className="px-5 py-4">
-                            <SellForm stock={stock} onSold={afterSale} />
+            <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-line font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+                  <tr>
+                    <th scope="col" className="px-5 py-3.5 font-medium">Stock</th>
+                    <th scope="col" className="px-5 py-3.5 text-right font-medium">Buy price</th>
+                    <th scope="col" className="px-5 py-3.5 text-right font-medium">Current price</th>
+                    <th scope="col" className="px-5 py-3.5 text-right font-medium">Quantity</th>
+                    <th scope="col" className="px-5 py-3.5 text-right font-medium">P/L</th>
+                    <th scope="col" aria-label="Sell" className="px-5 py-3.5"></th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {stocks.map((stock) => {
+                    const profitLoss = (stock.price - stock.buyPrice) * stock.quantity;
+                    const isSelling = selling === stock.symbol;
+                    return (
+                      <Fragment key={stock.symbol}>
+                        {/* The row turns slightly grey when the mouse is over it. */}
+                        <tr className="transition-colors hover:bg-surface-subtle">
+                          <td className="px-5 py-4">
+                            <p className="font-semibold text-ink">{stock.symbol}</p>
+                            <p className="truncate text-xs text-ink-secondary">{stock.name}</p>
+                          </td>
+                          <td className="px-5 py-4 text-right font-mono whitespace-nowrap text-ink-secondary tabular-nums">{zr(stock.buyPrice)}</td>
+                          <td className="px-5 py-4 text-right font-mono whitespace-nowrap text-ink tabular-nums">{zr(stock.price)}</td>
+                          <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{stock.quantity}</td>
+                          <td className={`px-5 py-4 text-right font-mono font-medium whitespace-nowrap tabular-nums ${profitLossColor(profitLoss)}`}>
+                            {zrSigned(profitLoss)}
+                          </td>
+                          <td className="px-5 py-4 text-right">
+                            <button
+                              type="button"
+                              onClick={() => setSelling(isSelling ? "" : stock.symbol)}
+                              aria-expanded={isSelling}
+                              aria-label={`Sell ${stock.symbol}`}
+                              className="rounded-md border border-bear/30 bg-bear-tint px-4 py-2 text-sm font-semibold whitespace-nowrap text-bear transition-colors hover:bg-bear hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bear"
+                            >
+                              Sell Stock
+                            </button>
                           </td>
                         </tr>
-                      )}
-                    </Fragment>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+
+                        {/* The sell form gets its own row, as wide as the whole table (6 columns). */}
+                        {isSelling && (
+                          <tr className="bg-surface-subtle">
+                            <td colSpan={6} className="px-5 py-4">
+                              <SellForm stock={stock} onSold={afterSale} />
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
     </main>
