@@ -46,15 +46,14 @@ export function Sidebar() {
           <span className="hidden md:inline">News</span>
         </NavLink>
 
-        {/* Placeholder, not functional yet. */}
-        <button type="button" title="Buy more dummy cash" className={`${NAV_ITEM_CLASS} ${NAV_IDLE_CLASS}`}>
+        <NavLink to="/get-cash" title="Get more dummy cash" className={navLinkClass}>
           <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="2" y="6" width="20" height="12" rx="2" />
             <circle cx="12" cy="12" r="2.5" />
             <path d="M6 12h.01M18 12h.01" />
           </svg>
           <span className="hidden text-left md:inline">Get more dummy cash</span>
-        </button>
+        </NavLink>
       </nav>
     </aside>
   );

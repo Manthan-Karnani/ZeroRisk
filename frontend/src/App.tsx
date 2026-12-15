@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router";
 import { RequireLogin } from "./components/RequireLogin";
+import { GetCashPage } from "./pages/GetCashPage";
 import { HomePage } from "./pages/HomePage";
 import { MarketPage } from "./pages/MarketPage";
 import { NewsPage } from "./pages/NewsPage";
@@ -16,6 +17,7 @@ export function App() {
         <Route path="/home" element={<HomePage />} />
         <Route path="/market" element={<MarketPage />} />
         <Route path="/news" element={<NewsPage />} />
+        <Route path="/get-cash" element={<GetCashPage />} />
       </Route>
 
       {/* Old addresses from before the switch to React keep working (bookmarks, history). */}
