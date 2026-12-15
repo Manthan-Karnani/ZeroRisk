@@ -40,11 +40,15 @@ export function HomePage() {
     loadPortfolio();
   }
 
-  // Add up price x quantity of every stock.
+  // Add up what every stock is worth now, and what the user paid for it.
   let totalValue = 0;
+  let totalCost = 0;
   for (const stock of stocks) {
     totalValue += stock.price * stock.quantity;
+    totalCost += stock.buyPrice * stock.quantity;
   }
+  const netProfitLoss = totalValue - totalCost; // the P/L of all stocks added up
+  const netPercent = totalCost > 0 ? (netProfitLoss / totalCost) * 100 : 0; // the same, as a % of what was paid
 
   return (
     <main id="home-main" className="min-w-0 flex-1 overflow-y-auto px-4 py-8 sm:px-8 lg:px-12">
@@ -56,9 +60,18 @@ export function HomePage() {
             <h1 className="text-3xl font-semibold tracking-tight break-words text-ink">{user.username}</h1>
           </div>
 
-          <div className="sm:text-right">
-            <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Total holdings value</p>
-            <p className="font-mono text-2xl text-ink tabular-nums">{loading || error ? "--" : inr.format(totalValue)}</p>
+          <div className="flex flex-wrap gap-8">
+            <div className="sm:text-right">
+              <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Total holdings value</p>
+              <p className="font-mono text-2xl text-ink tabular-nums">{loading || error ? "--" : inr.format(totalValue)}</p>
+            </div>
+
+            <div className="sm:text-right">
+              <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Net P/L</p>
+              <p className={`font-mono text-2xl tabular-nums ${profitLossColor(netProfitLoss)}`}>
+                {loading || error ? "--" : `${inrSigned.format(netProfitLoss)} (${netPercent > 0 ? "+" : ""}${netPercent.toFixed(2)}%)`}
+              </p>
+            </div>
           </div>
         </div>
 
