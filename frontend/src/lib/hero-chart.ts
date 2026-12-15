@@ -2,11 +2,12 @@
  * Decorative, simulated price chart for the login page hero.
  * It is NOT real market data: prices come from a seeded random walk.
  * Colors are read from the palette CSS variables, so it follows light/dark mode.
+ * It is drawn once and stays still (no live ticks, no draw-in or pulse animations),
+ * so the page does no work after loading. It is only redrawn when its size changes.
  */
 
 const POINTS = 200;
 const AXIS_WIDTH = 84; // space on the right for the price axis
-const TICK_MS = 1600;
 const EXTREME_WINDOW = 16; // a point is a buy/sell marker if it is the min/max of +-16 neighbours
 
 const inr = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -64,13 +65,12 @@ function gridLevels(min: number, max: number, count: number): number[] {
   return levels;
 }
 
-/** Draws the chart into the container. Returns a function that stops it (timers and resize watching). */
+/** Draws the static chart into the container. Returns a function that stops watching for resizes. */
 export function mountHeroChart(container: HTMLElement): () => void {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const walk = new PriceWalk(20261206, 2400);
   const data = Array.from({ length: POINTS }, () => walk.next());
   const openPrice = data[0];
-  let firstRender = true;
+  const markerList = findMarkers(data); // data never changes, so find them once
 
   function render(): void {
     const width = container.clientWidth;
@@ -108,7 +108,7 @@ export function mountHeroChart(container: HTMLElement): () => void {
       })
       .join("");
 
-    const markers = findMarkers(data)
+    const markers = markerList
       .map(({ index, kind }) => {
         const mx = x(index);
         const my = y(data[index]);
@@ -121,13 +121,6 @@ export function mountHeroChart(container: HTMLElement): () => void {
           </text>`;
       })
       .join("");
-
-    const animateIn = firstRender && !reduceMotion;
-    const lineStyle = animateIn
-      ? 'class="[stroke-dasharray:var(--len)] [stroke-dashoffset:var(--len)] animate-chart-draw"'
-      : "";
-    const lateFade = animateIn ? 'class="animate-[fade-up_0.6s_ease-out_1.9s_both]"' : "";
-    const areaFade = animateIn ? 'class="animate-[fade-up_1.2s_ease-out_0.6s_both]"' : "";
 
     container.innerHTML = `
       <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
@@ -143,57 +136,24 @@ export function mountHeroChart(container: HTMLElement): () => void {
         </defs>
 
         <g>${grid}</g>
-        <path d="${area}" fill="url(#hero-area)" ${areaFade} />
-        <path id="hero-line" d="${line}" fill="none" stroke="var(--brand-primary)" stroke-width="1.75" stroke-linejoin="round" ${lineStyle} />
+        <path d="${area}" fill="url(#hero-area)" />
+        <path d="${line}" fill="none" stroke="var(--brand-primary)" stroke-width="1.75" stroke-linejoin="round" />
         <rect x="0" y="0" width="${plotW}" height="${height}" fill="url(#hero-fade-left)" />
 
-        <g ${lateFade}>
+        <g>
           ${markers}
           <line x1="0" x2="${plotW}" y1="${lastY.toFixed(1)}" y2="${lastY.toFixed(1)}" stroke="var(--chart-crosshair)" stroke-width="1" stroke-dasharray="3 4" opacity="0.6" />
-          <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${trend}">
-            ${reduceMotion ? "" : '<animate attributeName="r" values="3.5;4.5;3.5" dur="1.6s" repeatCount="indefinite" />'}
-          </circle>
-          ${
-            reduceMotion
-              ? ""
-              : `<circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="4" fill="none" stroke="${trend}" stroke-width="1.5">
-                   <animate attributeName="r" values="4;14" dur="1.6s" repeatCount="indefinite" />
-                   <animate attributeName="opacity" values="0.7;0" dur="1.6s" repeatCount="indefinite" />
-                 </circle>`
-          }
+          <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${trend}" />
+          <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="7" fill="none" stroke="${trend}" stroke-width="1.5" opacity="0.35" />
           <rect x="${plotW + 6}" y="${(lastY - 10).toFixed(1)}" width="${AXIS_WIDTH - 12}" height="20" rx="3" fill="${trend}" />
           <text x="${plotW + AXIS_WIDTH / 2}" y="${lastY.toFixed(1)}" dy="3.5" text-anchor="middle" class="font-mono" font-size="10.5" font-weight="600" fill="var(--text-inverse)">${inr.format(last)}</text>
         </g>
       </svg>`;
-
-    if (animateIn) {
-      const path = container.querySelector<SVGPathElement>("#hero-line");
-      if (path) path.style.setProperty("--len", String(Math.ceil(path.getTotalLength())));
-    }
-    firstRender = false;
   }
 
   render();
   const resizeObserver = new ResizeObserver(() => render());
   resizeObserver.observe(container);
 
-  let startTimer: number | undefined;
-  let tickTimer: number | undefined;
-  if (!reduceMotion) {
-    // Start "live" ticks once the draw-in animation is done.
-    startTimer = window.setTimeout(() => {
-      tickTimer = window.setInterval(() => {
-        if (document.hidden) return;
-        data.push(walk.next());
-        data.shift();
-        render();
-      }, TICK_MS);
-    }, 2600);
-  }
-
-  return () => {
-    resizeObserver.disconnect();
-    window.clearTimeout(startTimer);
-    window.clearInterval(tickTimer);
-  };
+  return () => resizeObserver.disconnect();
 }
