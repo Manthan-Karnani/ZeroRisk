@@ -53,7 +53,7 @@ export function Sidebar() {
             <circle cx="12" cy="12" r="2.5" />
             <path d="M6 12h.01M18 12h.01" />
           </svg>
-          <span className="hidden text-left md:inline">Buy more dummy cash</span>
+          <span className="hidden text-left md:inline">Get more dummy cash</span>
         </button>
       </nav>
     </aside>
