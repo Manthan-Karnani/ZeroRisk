@@ -6,7 +6,7 @@
 import { Outlet, useNavigate } from "react-router";
 import type { SignedIn } from "../hooks/useSignedInUser";
 import { logout } from "../lib/api";
-import { inr } from "../lib/money-format";
+import { zr } from "../lib/money-format";
 import { BrandLink } from "./BrandLink";
 import { Sidebar } from "./Sidebar";
 import { StatusBar } from "./StatusBar";
@@ -38,7 +38,7 @@ export function AppFrame({ user, setBalance }: SignedIn) {
 
           <span className="inline-flex h-9 items-center gap-2 rounded-md border border-ink bg-surface px-3 font-mono text-[11px] tracking-wider whitespace-nowrap">
             <span className="sr-only text-bull uppercase sm:not-sr-only">Balance</span>
-            <span className="text-ink tabular-nums">{inr.format(user.balance)}</span>
+            <span className="text-ink tabular-nums">{zr(user.balance)}</span>
           </span>
 
           <ThemeToggle colorClass="border-ink text-ink" />

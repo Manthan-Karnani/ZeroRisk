@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useSignedInUser } from "../hooks/useSignedInUser";
 import { buyStock, type StockPrice } from "../lib/api";
-import { inr } from "../lib/money-format";
+import { zr } from "../lib/money-format";
 import { OrderPopup, type OrderStatus } from "./OrderPopup";
 
 /** Opens under a stock: choose how many shares, see the total, confirm. */
@@ -25,7 +25,7 @@ export function BuyForm({ stock }: { stock: StockPrice }) {
       const purchase = await buyStock(stock.symbol, Number(quantity));
       await twoSeconds;
       setBalance(purchase.cashLeft);
-      setMessage(`Bought ${purchase.quantity} ${purchase.symbol} at ${inr.format(purchase.pricePerShare)} each.`);
+      setMessage(`Bought ${purchase.quantity} ${purchase.symbol} at ${zr(purchase.pricePerShare)} each.`);
       setStatus("placed");
     } catch (err) {
       await twoSeconds;
@@ -52,10 +52,10 @@ export function BuyForm({ stock }: { stock: StockPrice }) {
 
         <div className="text-sm text-ink-secondary">
           <p>
-            Estimated total: <span className="font-mono text-ink">{inr.format(stock.price * Number(quantity))}</span>
+            Estimated total: <span className="font-mono text-ink">{zr(stock.price * Number(quantity))}</span>
           </p>
           <p className="mt-1">
-            Available balance: <span className="font-mono text-ink">{inr.format(user.balance)}</span>
+            Available balance: <span className="font-mono text-ink">{zr(user.balance)}</span>
           </p>
         </div>
 

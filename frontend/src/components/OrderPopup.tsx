@@ -5,7 +5,7 @@ interface Props {
   status: OrderStatus;
   /** Title when the order went through. Different for buying and selling. */
   successTitle: string;
-  /** One line under the title, for example "Bought 3 TCS at ₹2,614.50 each." */
+  /** One line under the title, for example "Bought 3 TCS at ZR 2,614.50 each." */
   message: string;
   onClose: () => void;
 }

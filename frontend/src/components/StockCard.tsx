@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { StockPrice } from "../lib/api";
-import { inr } from "../lib/money-format";
+import { zr } from "../lib/money-format";
 import { BuyForm } from "./BuyForm";
 
 /** One stock: symbol and company name on the left, price and Buy button on the right. The button opens the buy form. */
@@ -15,7 +15,7 @@ export function StockCard({ stock }: { stock: StockPrice }) {
           <p className="text-sm text-ink-secondary">{stock.name}</p>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
-          <p className="font-mono text-xl text-ink">{inr.format(stock.price)}</p>
+          <p className="font-mono text-xl text-ink">{zr(stock.price)}</p>
           <button
             type="button"
             onClick={() => setBuying(!buying)}

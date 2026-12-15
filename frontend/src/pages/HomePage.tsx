@@ -3,7 +3,7 @@ import { SellForm } from "../components/SellForm";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useSignedInUser } from "../hooks/useSignedInUser";
 import { fetchPortfolio, type PortfolioItem } from "../lib/api";
-import { inr, inrSigned } from "../lib/money-format";
+import { zr, zrSigned } from "../lib/money-format";
 
 /** Green for a profit, red for a loss, normal text when there is neither. */
 function profitLossColor(amount: number): string {
@@ -63,13 +63,13 @@ export function HomePage() {
           <div className="flex flex-wrap gap-8">
             <div className="sm:text-right">
               <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Total holdings value</p>
-              <p className="font-mono text-2xl text-ink tabular-nums">{loading || error ? "--" : inr.format(totalValue)}</p>
+              <p className="font-mono text-2xl text-ink tabular-nums">{loading || error ? "--" : zr(totalValue)}</p>
             </div>
 
             <div className="sm:text-right">
               <p className="mb-2 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Net P/L</p>
               <p className={`font-mono text-2xl tabular-nums ${profitLossColor(netProfitLoss)}`}>
-                {loading || error ? "--" : `${inrSigned.format(netProfitLoss)} (${netPercent > 0 ? "+" : ""}${netPercent.toFixed(2)}%)`}
+                {loading || error ? "--" : `${zrSigned(netProfitLoss)} (${netPercent > 0 ? "+" : ""}${netPercent.toFixed(2)}%)`}
               </p>
             </div>
           </div>
@@ -108,11 +108,11 @@ export function HomePage() {
                           <p className="font-semibold text-ink">{stock.symbol}</p>
                           <p className="text-ink-secondary">{stock.name}</p>
                         </td>
-                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{inr.format(stock.buyPrice)}</td>
-                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{inr.format(stock.price)}</td>
+                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{zr(stock.buyPrice)}</td>
+                        <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{zr(stock.price)}</td>
                         <td className="px-5 py-4 text-right font-mono text-ink tabular-nums">{stock.quantity}</td>
                         <td className={`px-5 py-4 text-right font-mono whitespace-nowrap tabular-nums ${profitLossColor(profitLoss)}`}>
-                          {inrSigned.format(profitLoss)}
+                          {zrSigned(profitLoss)}
                         </td>
                         <td className="px-5 py-4 text-right">
                           <button

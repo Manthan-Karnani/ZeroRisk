@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useSignedInUser } from "../hooks/useSignedInUser";
 import { sellStock, type PortfolioItem } from "../lib/api";
-import { inr } from "../lib/money-format";
+import { zr } from "../lib/money-format";
 import { OrderPopup, type OrderStatus } from "./OrderPopup";
 
 interface Props {
@@ -31,7 +31,7 @@ export function SellForm({ stock, onSold }: Props) {
       const sale = await sellStock(stock.symbol, Number(quantity));
       await twoSeconds;
       setBalance(sale.cashLeft);
-      setMessage(`You successfully sold ${sale.quantity} ${sale.symbol} at ${inr.format(sale.pricePerShare)} each.`);
+      setMessage(`You successfully sold ${sale.quantity} ${sale.symbol} at ${zr(sale.pricePerShare)} each.`);
       setStatus("placed");
     } catch (err) {
       await twoSeconds;
@@ -64,7 +64,7 @@ export function SellForm({ stock, onSold }: Props) {
 
         <div className="text-sm text-ink-secondary">
           <p>
-            Estimated total: <span className="font-mono text-ink">{inr.format(stock.price * Number(quantity))}</span>
+            Estimated total: <span className="font-mono text-ink">{zr(stock.price * Number(quantity))}</span>
           </p>
           <p className="mt-1">
             Shares you own: <span className="font-mono text-ink">{stock.quantity}</span>
