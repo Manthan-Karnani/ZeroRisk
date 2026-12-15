@@ -54,6 +54,17 @@ export function Sidebar() {
           </svg>
           <span className="hidden text-left md:inline">Get more ZeroRisk cash</span>
         </NavLink>
+
+        {/* Not working yet: a plain button that does nothing when clicked. */}
+        <button type="button" title="Ranking" className={`${NAV_ITEM_CLASS} ${NAV_IDLE_CLASS}`}>
+          {/* Podium icon: three blocks of different heights */}
+          <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="9" y="5" width="6" height="15" />
+            <rect x="3" y="11" width="6" height="9" />
+            <rect x="15" y="14" width="6" height="6" />
+          </svg>
+          <span className="hidden md:inline">Ranking</span>
+        </button>
       </nav>
     </aside>
   );
