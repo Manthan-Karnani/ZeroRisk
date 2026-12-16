@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { SellForm } from "../components/SellForm";
+import { Skeleton } from "../components/Skeleton";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useSignedInUser } from "../hooks/useSignedInUser";
 import { fetchPortfolio, type PortfolioItem } from "../lib/api";
@@ -10,6 +11,41 @@ function profitLossColor(amount: number): string {
   if (amount > 0) return "text-bull";
   if (amount < 0) return "text-bear";
   return "text-ink";
+}
+
+/** Grey placeholder shaped like the holdings table, shown while the portfolio loads. */
+function HoldingsSkeleton() {
+  // Different widths per row, so it looks like real names rather than a grid of identical boxes.
+  const nameWidths = ["w-28", "w-36", "w-24", "w-32"];
+  return (
+    <>
+      <Skeleton className="mb-3 h-3 w-20" />
+      <div className="overflow-hidden rounded-xl border border-line bg-surface">
+        <div className="flex items-center gap-5 border-b border-line px-5 py-4">
+          <Skeleton className="h-3 w-12" />
+          <Skeleton className="ml-auto h-3 w-16" />
+          <Skeleton className="hidden h-3 w-20 sm:block" />
+          <Skeleton className="hidden h-3 w-14 sm:block" />
+          <Skeleton className="h-3 w-10" />
+        </div>
+        <div className="divide-y divide-line">
+          {nameWidths.map((width) => (
+            <div key={width} className="flex items-center gap-5 px-5 py-4">
+              <div className="space-y-2">
+                <Skeleton className="h-4 w-14" />
+                <Skeleton className={`h-3 ${width}`} />
+              </div>
+              <Skeleton className="ml-auto h-4 w-20" />
+              <Skeleton className="hidden h-4 w-20 sm:block" />
+              <Skeleton className="hidden h-4 w-10 sm:block" />
+              <Skeleton className="h-4 w-16" />
+              <Skeleton className="h-9 w-24" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
 }
 
 /** Portfolio, the page users land on after sign-in (/home). Session check comes from RequireLogin; top bar, sidebar and status bar from AppFrame. */
@@ -63,19 +99,24 @@ export function HomePage() {
         <div className="mb-10 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-line bg-surface p-5">
             <p className="font-mono text-[11px] tracking-widest text-ink-muted uppercase">Total holdings value</p>
-            <p className="mt-3 font-mono text-2xl font-semibold text-ink tabular-nums">{loading || error ? "--" : zr(totalValue)}</p>
+            <p className="mt-3 font-mono text-2xl font-semibold text-ink tabular-nums">{loading ? <Skeleton className="h-8 w-40" /> : error ? "--" : zr(totalValue)}</p>
           </div>
 
           <div className="rounded-xl border border-line bg-surface p-5">
             <p className="font-mono text-[11px] tracking-widest text-ink-muted uppercase">Net P/L</p>
             <p className={`mt-3 font-mono text-2xl font-semibold tabular-nums ${profitLossColor(netProfitLoss)}`}>
-              {loading || error ? "--" : `${zrSigned(netProfitLoss)} (${netPercent > 0 ? "+" : ""}${netPercent.toFixed(2)}%)`}
+              {loading ? <Skeleton className="h-8 w-52" /> : error ? "--" : `${zrSigned(netProfitLoss)} (${netPercent > 0 ? "+" : ""}${netPercent.toFixed(2)}%)`}
             </p>
           </div>
         </div>
 
         {/* Only one of these four is shown at a time. */}
-        {loading && <p className="text-sm text-ink-secondary">Loading...</p>}
+        {loading && (
+          <div role="status" aria-live="polite">
+            <span className="sr-only">Loading your portfolio...</span>
+            <HoldingsSkeleton />
+          </div>
+        )}
 
         {error && <p className="rounded-lg border border-bear/30 bg-bear-tint px-4 py-3 text-sm text-bear">{error}</p>}
 
@@ -89,7 +130,7 @@ export function HomePage() {
           <>
             <p className="mb-3 font-mono text-[11px] tracking-widest text-ink-muted uppercase">Holdings</p>
 
-            <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+            <div className="animate-fade-up overflow-x-auto rounded-xl border border-line bg-surface motion-reduce:animate-none">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-line font-mono text-[11px] tracking-wider text-ink-muted uppercase">
                   <tr>
