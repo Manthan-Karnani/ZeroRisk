@@ -34,8 +34,11 @@ ZeroRisk/
 │           └── main.css      Tailwind setup + color-variable-to-Tailwind mapping
 ├── backend/                  Spring Boot (Maven)
 │   └── src/main/java/com/zerorisk/
-│       ├── auth/             Register, login, session endpoints
+│       │                     One package per feature. Inside each, classes are split by layer:
+│       │                     controller/, service/, repository/, entity/, dto/, exception/, client/
+│       ├── auth/             Register, login, session endpoints (session/ holds the sign-in session helper)
 │       ├── news/             Gets news from Marketaux when asked, served at /api/news
+│       ├── stock/            Stock prices from Yahoo Finance, served at /api/stocks
 │       ├── portfolio/        Stocks each user owns, served at /api/portfolio
 │       ├── order/            Buying and selling a stock, served at /api/orders/buy and /api/orders/sell
 │       ├── user/             User table + repository

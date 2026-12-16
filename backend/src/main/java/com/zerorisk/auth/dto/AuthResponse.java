@@ -1,6 +1,6 @@
 package com.zerorisk.auth.dto;
 
-import com.zerorisk.user.User;
+import com.zerorisk.user.entity.User;
 
 import java.math.BigDecimal;
 
