@@ -159,11 +159,11 @@ export function SignInPage() {
 
   return (
     <div className="relative flex min-h-screen flex-col">
-      {/* Backdrop */}
-      <div className={`pointer-events-none absolute inset-0 ${BACKDROP_CLASS}`} aria-hidden="true"></div>
-
       {/* First screen: ticker, top bar, hero and form fill the window; the guide follows below. */}
-      <div className="flex min-h-svh flex-col">
+      <div className="relative flex min-h-svh flex-col">
+        {/* Backdrop: first screen only, the guide below stays plain */}
+        <div className={`pointer-events-none absolute inset-0 ${BACKDROP_CLASS}`} aria-hidden="true"></div>
+
         {/* Ticker banner: India's largest listed companies (names only) */}
         <Ticker />
 
