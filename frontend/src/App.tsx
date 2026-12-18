@@ -20,11 +20,6 @@ export function App() {
         <Route path="/get-cash" element={<GetCashPage />} />
       </Route>
 
-      {/* Old addresses from before the switch to React keep working (bookmarks, history). */}
-      <Route path="/index.html" element={<Navigate to="/" replace />} />
-      <Route path="/home.html" element={<Navigate to="/home" replace />} />
-      <Route path="/news.html" element={<Navigate to="/news" replace />} />
-
       {/* Anything else goes to sign in, which sends signed-in users home. */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
