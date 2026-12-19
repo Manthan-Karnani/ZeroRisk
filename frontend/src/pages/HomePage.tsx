@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
+import { Link } from "react-router";
 import { SellForm } from "../components/SellForm";
 import { Skeleton } from "../components/Skeleton";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -121,9 +122,15 @@ export function HomePage() {
         {error && <p className="rounded-lg border border-bear/30 bg-bear-tint px-4 py-3 text-sm text-bear">{error}</p>}
 
         {!loading && !error && stocks.length === 0 && (
-          <p className="rounded-xl border border-dashed border-line-strong px-6 py-16 text-center text-xl font-semibold tracking-tight text-ink">
-            START YOUR INVESTING JOURNEY NOW WITH ZeroRisk
-          </p>
+          <div className="rounded-xl border border-dashed border-line-strong px-6 py-16 text-center">
+            <p className="text-xl font-semibold tracking-tight text-ink">START YOUR INVESTING JOURNEY NOW WITH ZeroRisk</p>
+            <Link
+              to="/market"
+              className="mt-6 inline-block rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-ink-inverse transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              Browse Market
+            </Link>
+          </div>
         )}
 
         {stocks.length > 0 && (
