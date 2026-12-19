@@ -110,7 +110,7 @@ Errors are always returned as `{ "message": "..." }`.
 
 Rules:
 - Username: 3 to 50 characters; letters, numbers, spaces, `.`, `_`, `-`. Unique (case-insensitive).
-- Password: 8 to 72 characters. Stored only as a BCrypt hash (cost 12), never as plain text.
+- Password: 8 to 72 characters. Stored only as a BCrypt hash, never as plain text.
 
 ## News (Marketaux free plan)
 

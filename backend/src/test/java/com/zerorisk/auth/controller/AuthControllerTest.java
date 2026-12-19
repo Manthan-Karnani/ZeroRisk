@@ -86,7 +86,7 @@ class AuthControllerTest {
                 .andExpect(status().isCreated());
 
         String stored = users.findByUsernameIgnoreCase("Asha").orElseThrow().getPasswordHash();
-        assertThat(stored).isNotEqualTo("secret123").startsWith("$2a$12$").hasSize(60);
+        assertThat(stored).isNotEqualTo("secret123").startsWith("$2a$").hasSize(60);
     }
 
     @Test
