@@ -36,7 +36,7 @@ public class AuthService {
         try {
             user = users.saveAndFlush(user);
         } catch (DataIntegrityViolationException e) {
-            // Two sign-ups with the same name at the same moment: the unique index catches it.
+           
             throw new UsernameTakenException();
         }
         return AuthResponse.of(user);
@@ -45,7 +45,7 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
         String username = request.username().trim();
 
-        // An unknown username gets the same error as a wrong password.
+        
         User user = users.findByUsernameIgnoreCase(username).orElse(null);
         if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new InvalidCredentialsException();
@@ -53,13 +53,15 @@ public class AuthService {
         return AuthResponse.of(user);
     }
 
-    /** The user behind a session's user id. Fails if there is none, or the account no longer exists. */
+   
     public AuthResponse currentUser(Long userId) {
         if (userId == null) {
             throw new NotSignedInException();
         }
-        return users.findById(userId)
-                .map(AuthResponse::of)
-                .orElseThrow(NotSignedInException::new);
+        User user = users.findById(userId).orElse(null);
+        if (user == null) {
+            throw new NotSignedInException();
+        }
+        return AuthResponse.of(user);
     }
 }
